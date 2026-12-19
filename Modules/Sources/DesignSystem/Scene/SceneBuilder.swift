@@ -48,41 +48,39 @@ enum SceneBuilder {
         let cheetah: Entity
 
         init(_ c: SceneColors) {
-            // Body: a long barrel, cream underneath, with a round rump and chest.
-            body.addChild(sphere(0.36, c.fur, at: [0, 0.72, 0.1], scale: [0.95, 0.85, 1.55]))
-            body.addChild(sphere(0.3, c.fur, at: [0, 0.74, -0.32], scale: [1, 0.95, 1.0]))
-            body.addChild(sphere(0.22, c.snout, at: [0, 0.55, -0.02], scale: [0.95, 0.5, 1.9]))
-            // A saddle of darker fur along the back.
-            body.addChild(sphere(0.26, c.furShade, at: [0, 0.93, 0.12], scale: [0.85, 0.3, 1.45]))
-            // Head: round, with a cream muzzle, a dark nose and big eyes.
-            body.addChild(sphere(0.31, c.fur, at: [0, 1.06, -0.66]))
-            body.addChild(sphere(0.16, c.snout, at: [0, 0.97, -0.93], scale: [1, 0.8, 1.2]))
-            body.addChild(sphere(0.06, c.ink, at: [0, 1.02, -1.07], scale: [1.2, 0.9, 1]))
+            // Body: a long, slim barrel. The back and sides are fur; the belly is cream.
+            body.addChild(sphere(0.34, c.fur, at: [0, 0.74, 0.12], scale: [0.78, 0.82, 1.7]))
+            body.addChild(sphere(0.27, c.fur, at: [0, 0.76, -0.38], scale: [0.85, 0.95, 0.95]))
+            body.addChild(sphere(0.26, c.snout, at: [0, 0.6, 0.0], scale: [0.7, 0.45, 1.95]))
+            // Head: smaller than the first try, with a long cream muzzle and dark nose.
+            body.addChild(sphere(0.25, c.fur, at: [0, 1.04, -0.68]))
+            body.addChild(sphere(0.135, c.snout, at: [0, 0.97, -0.92], scale: [0.95, 0.8, 1.35]))
+            body.addChild(sphere(0.055, c.ink, at: [0, 1.01, -1.06], scale: [1.2, 0.9, 1]))
             for side: Float in [-1, 1] {
-                body.addChild(sphere(0.062, c.ink, at: [side * 0.13, 1.14, -0.88]))
-                body.addChild(sphere(0.022, c.cloud, at: [side * 0.12, 1.17, -0.93]))
-                let ear = sphere(0.15, c.ear, at: [side * 0.28, 1.04, -0.6], scale: [0.4, 1.25, 0.8])
-                ear.orientation = simd_quatf(angle: side * 0.45, axis: [0, 0, 1])
+                body.addChild(sphere(0.05, c.ink, at: [side * 0.12, 1.12, -0.87]))
+                body.addChild(sphere(0.018, c.cloud, at: [side * 0.11, 1.145, -0.91]))
+                // Ears hang from the top of the head, darker than the fur.
+                let ear = sphere(0.13, c.ear, at: [side * 0.24, 1.06, -0.64], scale: [0.35, 1.3, 0.75])
+                ear.orientation = simd_quatf(angle: side * 0.5, axis: [0, 0, 1])
                 body.addChild(ear)
             }
-            let collar = cylinder(0.08, 0.27, c.collar, at: [0, 0.93, -0.5])
+            let collar = cylinder(0.07, 0.22, c.collar, at: [0, 0.92, -0.52])
             collar.orientation = simd_quatf(angle: 0.9, axis: [1, 0, 0])
             body.addChild(collar)
-            // Tail: a curl of fur balls that wags from the rump.
-            tail.position = [0, 0.82, 0.62]
-            for (position, radius): (SIMD3<Float>, Float) in [([0, 0.04, 0.08], 0.085), ([0, 0.14, 0.17], 0.075), ([0, 0.26, 0.2], 0.068), ([0, 0.37, 0.15], 0.06)] {
-                tail.addChild(sphere(radius, c.furShade, at: position))
+            // Tail: a tapered flick, up and back from the rump, with a darker tip.
+            tail.position = [0, 0.86, 0.66]
+            for step in 0..<10 {
+                let t = Float(step) / 9
+                tail.addChild(sphere(0.075 - 0.04 * t, c.furShade, at: [0, 0.04 + 0.5 * t, 0.26 * t * t]))
             }
-            tail.addChild(sphere(0.05, c.snout, at: [0, 0.44, 0.07]))
             body.addChild(tail)
-            // Legs: thigh, shin and a cream paw, swinging from the hips.
+            // Legs: slim and straight, brown, with a small cream paw.
             var legs: [Entity] = []
-            for (x, z): (Float, Float) in [(-0.2, -0.42), (0.2, -0.42), (-0.2, 0.55), (0.2, 0.55)] {
+            for (x, z): (Float, Float) in [(-0.17, -0.42), (0.17, -0.42), (-0.17, 0.6), (0.17, 0.6)] {
                 let hip = Entity()
                 hip.position = [x, 0.6, z]
-                hip.addChild(sphere(0.12, c.fur, at: [0, -0.1, 0], scale: [1, 1.8, 1.1]))
-                hip.addChild(sphere(0.075, c.furShade, at: [0, -0.34, 0], scale: [1, 2.3, 1]))
-                hip.addChild(sphere(0.105, c.snout, at: [0, -0.52, -0.04], scale: [1, 0.62, 1.5]))
+                hip.addChild(sphere(0.1, c.furShade, at: [0, -0.18, 0], scale: [1, 2.6, 1]))
+                hip.addChild(sphere(0.1, c.snout, at: [0, -0.46, -0.03], scale: [1, 0.65, 1.4]))
                 body.addChild(hip)
                 legs.append(hip)
             }

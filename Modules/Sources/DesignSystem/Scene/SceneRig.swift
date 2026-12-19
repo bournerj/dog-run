@@ -156,7 +156,7 @@ final class SceneRig {
             leg.isEnabled = !riding
         }
         let wag: Float = sin(stride * 3.0 + 1) * 0.4
-        dog.tail.orientation = simd_quatf(angle: wag, axis: [0, 0, 1]) * simd_quatf(angle: 0.9, axis: [1, 0, 0])
+        dog.tail.orientation = simd_quatf(angle: wag, axis: [0, 0, 1]) * simd_quatf(angle: 0.35, axis: [1, 0, 0])
         if riding {
             dog.cheetah.position = [0, 0, 0]
             // Cheetah legs are fixed primitives; a bounce stands in for its gallop.
