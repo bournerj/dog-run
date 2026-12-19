@@ -59,17 +59,25 @@ final class RealRunViewModel: RunViewModel {
         self.onFinished = onFinished
         self.onQuit = onQuit
         state = RunScreenState(run: startRun(level: level, assist: assist, autoHop: autoHop))
+        state.showsTutorial = showTipOnce(Self.tutorialTip)
         refresh()
     }
 
+    /// The key the first-run card is remembered under.
+    static let tutorialTip = "tutorial"
+
+    func dismissTutorial() {
+        state.showsTutorial = false
+    }
+
     func tap() {
-        guard !state.isPaused else { return }
+        guard !state.isPaused, !state.showsTutorial else { return }
         state.run = tapInRun(state.run)
         refresh()
     }
 
     func touchDown() {
-        guard !state.isPaused else { return }
+        guard !state.isPaused, !state.showsTutorial else { return }
         pressAge = 0
         isPressing = true
         didDuck = false
@@ -120,7 +128,7 @@ final class RealRunViewModel: RunViewModel {
     }
 
     func advance(by seconds: Double) {
-        guard !state.isPaused else { return }
+        guard !state.isPaused, !state.showsTutorial else { return }
         // A long gap (the app was in the background) must not jump the run.
         let seconds = min(seconds, 0.1)
         if isPressing, !didDuck, !didTapOnTouchDown {

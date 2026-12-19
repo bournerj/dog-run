@@ -17,6 +17,8 @@ public struct RunScreenState: Equatable {
 
     public var run: RunState
     public var isPaused = false
+    /// The first-run "How to play" card is up; the run waits until it is closed.
+    public var showsTutorial = false
     public var scene = DSRunSceneModel.idle
     public var prompt: Prompt?
     /// The latest tap result, for a moment after it happens.
@@ -33,6 +35,8 @@ public protocol RunViewModel: AnyObject, Observable {
     func touchDown()
     /// The finger came up.
     func touchUp()
+    /// Closes the first-run card and lets the run start.
+    func dismissTutorial()
     func pause()
     func resume()
     func restart()

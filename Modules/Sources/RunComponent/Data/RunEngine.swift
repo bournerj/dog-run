@@ -159,6 +159,8 @@ enum RunEngine {
 
     private static func settle(_ state: inout RunState, _ encounter: Encounter, result: EncounterResult) {
         if result == .collected { state.collected.insert(state.nextEncounter) }
+        if result == .dodged { state.dodgedCount += 1 }
+        if result == .collected, encounter.kind == .cheetah { state.cheetahRides += 1 }
         state.nextEncounter += 1
         state.outcomeCount += 1
         state.lastOutcome = RunState.Outcome(sequence: state.outcomeCount, kind: encounter.kind, result: result)

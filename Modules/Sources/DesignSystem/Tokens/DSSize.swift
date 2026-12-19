@@ -5,6 +5,8 @@ import CoreGraphics
 public enum DSSize {
     public static let button: CGFloat = 54
     public static let iconButton: CGFloat = 44
+    /// The numbered circle beside each step of a how-to card.
+    public static let stepBadge: CGFloat = 32
     public static let row: CGFloat = 52
     /// The round number or lock beside a course.
     public static let courseBadge: CGFloat = 40

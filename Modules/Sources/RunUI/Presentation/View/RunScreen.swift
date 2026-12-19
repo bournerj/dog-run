@@ -27,9 +27,10 @@ struct RunScreen: View {
                 promptView(state)
                     .padding(.bottom, DSSpacing.l)
             }
-            .allowsHitTesting(!state.isPaused)
+            .allowsHitTesting(!state.isPaused && !state.showsTutorial)
             overlay(state)
             if state.isPaused { pauseCard(state) }
+            if state.showsTutorial { tutorialCard }
         }
         .task { await frameLoop() }
         .sensoryFeedback(trigger: state.outcome?.sequence) { _, _ in
@@ -122,6 +123,15 @@ struct RunScreen: View {
         case nil:
             EmptyView()
         }
+    }
+
+    private var tutorialCard: some View {
+        DSStepsCard(
+            title: RunStrings.tutorialTitle,
+            steps: [RunStrings.tutorialStep1, RunStrings.tutorialStep2, RunStrings.tutorialStep3],
+            buttonTitle: RunStrings.tutorialDone,
+            action: viewModel.dismissTutorial
+        )
     }
 
     private func pauseCard(_ state: RunScreenState) -> some View {

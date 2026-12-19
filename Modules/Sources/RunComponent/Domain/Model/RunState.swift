@@ -59,6 +59,11 @@ public struct RunState: Sendable, Equatable {
     /// Which encounters (by index in the course) the dog ran into and used up.
     public internal(set) var collected: Set<Int> = []
 
+    /// Slow-downs the dog got past, for achievements.
+    public internal(set) var dodgedCount = 0
+    /// Cheetahs the dog caught a ride on, for achievements.
+    public internal(set) var cheetahRides = 0
+
     var effects: [Effect] = []
     /// Index of the next encounter that has not been settled.
     var nextEncounter = 0

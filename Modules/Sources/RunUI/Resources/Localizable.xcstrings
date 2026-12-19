@@ -288,6 +288,66 @@
           }
         }
       }
+    },
+    "run.tutorial.done": {
+      "comment": "Button on the how-to-play card that closes it and starts the run.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it"
+          }
+        }
+      }
+    },
+    "run.tutorial.step1": {
+      "comment": "First tip on the how-to-play card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biscuit runs by himself. Tap anywhere to jump, hold to duck."
+          }
+        }
+      }
+    },
+    "run.tutorial.step2": {
+      "comment": "Second tip on the how-to-play card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ground animals (turtles, snails): tap to jump over them. Hanging sloths: hold to duck under them."
+          }
+        }
+      }
+    },
+    "run.tutorial.step3": {
+      "comment": "Third tip on the how-to-play card.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treats, treadmills and cheetahs: run into them for a boost. Jump to grab the ones in the air."
+          }
+        }
+      }
+    },
+    "run.tutorial.title": {
+      "comment": "Headline of the first-run card that explains the controls.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to play"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

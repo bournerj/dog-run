@@ -11,11 +11,12 @@ import Testing
 
     private func makeSUT(
         assist: TimingAssist = .standard,
+        closesTutorial: Bool = true,
         tapSpy: TapSpy = TapSpy(),
         onFinished: @escaping (RunState) -> Void = { _ in },
         onQuit: @escaping () -> Void = {}
     ) -> RealRunViewModel {
-        RealRunViewModel(
+        let sut = RealRunViewModel(
             level: components.getLevels()[0],
             assist: assist,
             startRun: components.startRun,
@@ -26,6 +27,29 @@ import Testing
             onFinished: onFinished,
             onQuit: onQuit
         )
+        if closesTutorial { sut.dismissTutorial() }
+        return sut
+    }
+
+    @Test func theHowToPlayCardComesUpOnTheFirstRunOnly() {
+        let first = makeSUT(closesTutorial: false)
+        #expect(first.state.showsTutorial)
+
+        let second = makeSUT(closesTutorial: false)
+        #expect(!second.state.showsTutorial)
+    }
+
+    @Test func theRunWaitsWhileTheHowToPlayCardIsUp() {
+        let sut = makeSUT(closesTutorial: false)
+
+        sut.advance(by: 0.05)
+        sut.tap()
+        #expect(sut.state.run.countdownNumber == 3)
+        #expect(sut.state.run.clock == -3)
+
+        sut.dismissTutorial()
+        sut.advance(by: 0.05)
+        #expect(sut.state.run.clock > -3)
     }
 
     @Test func startsCountingDown() {

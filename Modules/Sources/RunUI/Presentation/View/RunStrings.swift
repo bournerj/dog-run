@@ -183,4 +183,39 @@ enum RunStrings {
         bundle: .atURL(Bundle.module.bundleURL),
         comment: "Button on the pause card that leaves the run and goes to Home."
     )
+
+    /// Headline of the first-run card that explains the controls.
+    static let tutorialTitle = LocalizedStringResource(
+        "run.tutorial.title",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Headline of the first-run card that explains the controls."
+    )
+
+    /// First tip on the how-to-play card.
+    static let tutorialStep1 = LocalizedStringResource(
+        "run.tutorial.step1",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "First tip on the how-to-play card."
+    )
+
+    /// Second tip on the how-to-play card.
+    static let tutorialStep2 = LocalizedStringResource(
+        "run.tutorial.step2",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Second tip on the how-to-play card."
+    )
+
+    /// Third tip on the how-to-play card.
+    static let tutorialStep3 = LocalizedStringResource(
+        "run.tutorial.step3",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Third tip on the how-to-play card."
+    )
+
+    /// Button on the how-to-play card that closes it and starts the run.
+    static let tutorialDone = LocalizedStringResource(
+        "run.tutorial.done",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Button on the how-to-play card that closes it and starts the run."
+    )
 }
