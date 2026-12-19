@@ -2,7 +2,7 @@
 /// They match the "Game design" page of the design file.
 enum RunTuning {
     /// Metres per second at 100% speed.
-    static let baseSpeed = 16.0
+    static let baseSpeed = 24.0
     static let speedFloor = 0.4
     static let speedCeiling = 2.0
     /// How fast the shown speed catches up with the target, per second.

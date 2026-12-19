@@ -1,3 +1,4 @@
+import ProgressComponent
 import RunComponent
 import SwiftUI
 
@@ -8,12 +9,20 @@ public struct RunUIAssembler {
     private let advanceRun: any AdvanceRun
     private let tapInRun: any TapInRun
     private let duckInRun: any DuckInRun
+    private let showTipOnce: any ShowTipOnce
 
-    public init(startRun: any StartRun, advanceRun: any AdvanceRun, tapInRun: any TapInRun, duckInRun: any DuckInRun) {
+    public init(
+        startRun: any StartRun,
+        advanceRun: any AdvanceRun,
+        tapInRun: any TapInRun,
+        duckInRun: any DuckInRun,
+        showTipOnce: any ShowTipOnce
+    ) {
         self.startRun = startRun
         self.advanceRun = advanceRun
         self.tapInRun = tapInRun
         self.duckInRun = duckInRun
+        self.showTipOnce = showTipOnce
     }
 
     public func makeRunScreen(
@@ -29,6 +38,7 @@ public struct RunUIAssembler {
             advanceRun: advanceRun,
             tapInRun: tapInRun,
             duckInRun: duckInRun,
+            showTipOnce: showTipOnce,
             onFinished: onFinished,
             onQuit: onQuit
         ))

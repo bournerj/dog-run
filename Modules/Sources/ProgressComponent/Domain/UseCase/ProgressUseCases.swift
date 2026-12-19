@@ -9,3 +9,9 @@ public protocol GetProgress: Sendable {
 public protocol RecordRunResult: Sendable {
     func callAsFunction(course: Int, time: Duration, stars: Int) -> RunRecord
 }
+
+/// Hints on the Run screen are shown the first time something appears and
+/// never again. Says whether `tip` is new, and remembers it has been shown.
+public protocol ShowTipOnce: Sendable {
+    func callAsFunction(_ tip: String) -> Bool
+}

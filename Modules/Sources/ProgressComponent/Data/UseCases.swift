@@ -13,3 +13,11 @@ struct RecordRunResultUseCase: RecordRunResult {
         repository.record(course: course, time: time, stars: stars)
     }
 }
+
+struct ShowTipOnceUseCase: ShowTipOnce {
+    let repository: any TipsRepository
+
+    func callAsFunction(_ tip: String) -> Bool {
+        repository.showOnce(tip)
+    }
+}

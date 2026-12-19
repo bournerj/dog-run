@@ -1,5 +1,6 @@
 import DesignSystem
 import Observation
+import ProgressComponent
 import RunComponent
 
 @Observable
@@ -10,6 +11,9 @@ final class RealRunViewModel: RunViewModel {
     @ObservationIgnored private let advanceRun: any AdvanceRun
     @ObservationIgnored private let tapInRun: any TapInRun
     @ObservationIgnored private let duckInRun: any DuckInRun
+    @ObservationIgnored private let showTipOnce: any ShowTipOnce
+    /// Whether each encounter (by index) gets a hint, decided when it first comes up.
+    @ObservationIgnored private var tipDecisions: [Int: Bool] = [:]
     @ObservationIgnored private let level: Level
     @ObservationIgnored private let assist: TimingAssist
     @ObservationIgnored private let onFinished: (RunState) -> Void
@@ -38,6 +42,7 @@ final class RealRunViewModel: RunViewModel {
         advanceRun: any AdvanceRun,
         tapInRun: any TapInRun,
         duckInRun: any DuckInRun,
+        showTipOnce: any ShowTipOnce,
         onFinished: @escaping (RunState) -> Void,
         onQuit: @escaping () -> Void
     ) {
@@ -47,6 +52,7 @@ final class RealRunViewModel: RunViewModel {
         self.advanceRun = advanceRun
         self.tapInRun = tapInRun
         self.duckInRun = duckInRun
+        self.showTipOnce = showTipOnce
         self.onFinished = onFinished
         self.onQuit = onQuit
         state = RunScreenState(run: startRun(level: level, assist: assist))
@@ -163,8 +169,19 @@ final class RealRunViewModel: RunViewModel {
             return .waiting(index < run.level.encounters.count ? run.level.encounters[index].move : nil)
         }
         if let remaining = run.rideRemaining { return .riding(secondsLeft: Int(remaining.rounded(.up))) }
-        if let next = run.upcoming { return .ahead(next.kind, isElevated: next.isElevated) }
+        if let next = run.upcoming, showsTip(for: next, at: run.settledEncounters) {
+            return .ahead(next.kind, isElevated: next.isElevated)
+        }
         return nil
+    }
+
+    /// A hint only comes with the first of each kind of thing, then never again.
+    private func showsTip(for next: RunState.Upcoming, at index: Int) -> Bool {
+        if let decided = tipDecisions[index] { return decided }
+        let tip = next.isElevated ? next.kind.rawValue + "_air" : next.kind.rawValue
+        let isNew = showTipOnce(tip)
+        tipDecisions[index] = isNew
+        return isNew
     }
 
     private func scene(for run: RunState) -> DSRunSceneModel {

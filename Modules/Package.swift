@@ -72,11 +72,11 @@ let package = Package(
         // Pre-run countdown, the run itself and the pause card.
         .target(
             name: "RunUI",
-            dependencies: ["RunComponent", "DesignSystem"],
+            dependencies: ["RunComponent", "ProgressComponent", "DesignSystem"],
             resources: [.process("Resources")],
             swiftSettings: uiSwiftSettings
         ),
-        .testTarget(name: "RunUITests", dependencies: ["RunUI", "RunComponent"], swiftSettings: uiSwiftSettings),
+        .testTarget(name: "RunUITests", dependencies: ["RunUI", "RunComponent", "ProgressComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
 
         // The results screen after a finished run.
         .target(

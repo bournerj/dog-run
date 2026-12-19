@@ -1,3 +1,5 @@
+import CacheTest
+import ProgressComponent
 import RunComponent
 import Synchronization
 import Testing
@@ -5,6 +7,7 @@ import Testing
 
 @Suite struct RealRunViewModelTests {
     private let components = RunComponentAssembler()
+    private let progress = ProgressComponentAssembler(cacheProvider: TestCacheProvider())
 
     private func makeSUT(
         assist: TimingAssist = .standard,
@@ -19,6 +22,7 @@ import Testing
             advanceRun: components.advanceRun,
             tapInRun: SpyTapInRun(wrapped: components.tapInRun, spy: tapSpy),
             duckInRun: components.duckInRun,
+            showTipOnce: progress.showTipOnce,
             onFinished: onFinished,
             onQuit: onQuit
         )
@@ -165,6 +169,37 @@ import Testing
         #expect(spy.count == 1)
         sut.touchUp()
         #expect(spy.count == 1)
+    }
+
+    /// Every hint that came up while a run played itself out, in order, without repeats of the same frame.
+    private func hintsShown(_ sut: RealRunViewModel, seconds: Int = 200) -> [RunScreenState.Prompt] {
+        var seen: [RunScreenState.Prompt] = []
+        for _ in 0..<(seconds * 10) {
+            sut.advance(by: 0.1)
+            if let prompt = sut.state.prompt, prompt != seen.last { seen.append(prompt) }
+        }
+        return seen
+    }
+
+    @Test func eachKindOfThingGetsAHintOnlyOnce() {
+        let hints = hintsShown(makeSUT())
+        let kinds = hints.compactMap { prompt -> String? in
+            if case .ahead(let kind, let elevated) = prompt { return kind.rawValue + (elevated ? "_air" : "") }
+            return nil
+        }
+
+        #expect(kinds.contains("snail"))
+        #expect(kinds.contains("turtle"))
+        #expect(Set(kinds).count == kinds.count)
+    }
+
+    @Test func hintsAreNotShownAgainOnTheNextRun() {
+        _ = hintsShown(makeSUT())
+
+        let second = hintsShown(makeSUT())
+        let ahead = second.filter { if case .ahead = $0 { true } else { false } }
+
+        #expect(ahead.isEmpty)
     }
 
     @Test func theScenePlacesEveryEncounterOfTheCourse() {

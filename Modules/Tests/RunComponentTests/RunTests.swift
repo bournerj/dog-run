@@ -292,13 +292,13 @@ import Testing
         #expect(state.speed <= 2.0)
     }
 
-    @Test func theDogRunsAtSixteenMetresASecond() {
+    @Test func theDogRunsAtTwentyFourMetresASecond() {
         let course = level(.food, at: 150, length: 400)
         var state = run(assembler.startRun(level: course, assist: .standard), seconds: 3.0)
         state = run(state, seconds: 4)
         // 100% speed plus the +25% for no launch tap, easing in.
-        #expect(state.distance > 16 * 4 * 1.0)
-        #expect(state.distance < 16 * 4 * 1.3)
+        #expect(state.distance > 24 * 4 * 1.0)
+        #expect(state.distance < 24 * 4 * 1.3)
     }
 
     // MARK: Timing assist
@@ -373,7 +373,7 @@ import Testing
 
         #expect(state.phase == .finished)
         #expect(state.distance == 100)
-        #expect((state.finishTime ?? .zero) > .seconds(3))
+        #expect((state.finishTime ?? .zero) > .seconds(2))
         #expect((state.finishTime ?? .zero) < .seconds(10))
     }
 
@@ -409,7 +409,7 @@ import Testing
         // Full speed with no boosts must still get gold within reach: the
         // course is not longer than gold time at 1.4x speed.
         for level in assembler.getLevels() {
-            #expect(level.length / (16.0 * 1.4) <= level.goldTime / .seconds(1))
+            #expect(level.length / (24.0 * 1.4) <= level.goldTime / .seconds(1))
         }
     }
 
