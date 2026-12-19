@@ -1,5 +1,8 @@
+import Foundation
+
+
 /// Everything about a run at one moment. It is a plain value: the use cases
-/// `StartRun`, `AdvanceRun` and `TapInRun` produce the next one.
+/// `StartRun`, `AdvanceRun`, `TapInRun` and `DuckInRun` produce the next one.
 public struct RunState: Sendable, Equatable {
     public enum Phase: Sendable, Equatable {
         /// 3-2-1 and then GO. Time is negative until GO.
@@ -20,7 +23,15 @@ public struct RunState: Sendable, Equatable {
         /// Counts up with every outcome so the screen can tell a new one.
         public let sequence: Int
         public let kind: EncounterKind
-        public let grade: TapGrade
+        public let result: EncounterResult
+    }
+
+    /// The next thing on the course, once it is close enough to warn about.
+    public struct Upcoming: Sendable, Equatable {
+        public let kind: EncounterKind
+        public let isElevated: Bool
+        public let move: Move?
+        public let secondsAway: Double
     }
 
     public let level: Level
@@ -36,17 +47,29 @@ public struct RunState: Sendable, Equatable {
     public internal(set) var lastOutcome: Outcome?
     /// Seconds of the cheetah ride left, while riding.
     public internal(set) var rideRemaining: Double?
-    /// Set when the player tapped, for the dog's hop. Seconds since the tap.
-    public internal(set) var sinceTap: Double?
-    /// Waiting for a tap at an encounter ("Wait for me").
+    /// How far through a jump the dog is, 0 at take-off to 1 at landing.
+    public internal(set) var jumpProgress: Double?
+    /// Whether the dog is crouching.
+    public internal(set) var isDucking = false
+    /// Waiting for the right move at an obstacle ("Wait for me").
     public internal(set) var isWaitingForTap = false
     public internal(set) var finishTime: Duration?
+    /// Which encounters (by index in the course) the dog ran into and used up.
+    public internal(set) var collected: Set<Int> = []
 
     var effects: [Effect] = []
     /// Index of the next encounter that has not been settled.
     var nextEncounter = 0
     var tappedLaunchAt: Double?
     var outcomeCount = 0
+    /// The player is holding to duck, even if the dog is in the air for now.
+    var wantsDuck = false
+    /// "Wait for me" is ducking for the player.
+    var autoDuckRemaining: Double?
+    /// A tap just before landing, kept for the landing.
+    var bufferedJump: Double?
+    /// The encounter the Wait for me pause was already answered for.
+    var answeredWait: Int?
 
     init(level: Level, assist: TimingAssist) {
         self.level = level
@@ -80,18 +103,23 @@ public struct RunState: Sendable, Equatable {
         rideRemaining != nil
     }
 
-    /// An encounter whose ring is closing, with how far it has closed (0...1).
-    public struct Ring: Sendable, Equatable {
-        public let kind: EncounterKind
-        public let progress: Double
+    /// How high the dog is, 0 on the ground up to 1 at the top of a jump.
+    public var height: Double {
+        guard let jumpProgress else { return 0 }
+        return sin(.pi * jumpProgress)
     }
 
-    public var ring: Ring? {
+    /// Whether the dog is far enough off the ground to clear a low obstacle.
+    public var isAirborne: Bool {
+        height >= RunTuning.airborneHeight
+    }
+
+    public var upcoming: Upcoming? {
         guard phase == .running, nextEncounter < level.encounters.count, !isRidingCheetah else { return nil }
         let encounter = level.encounters[nextEncounter]
-        let arrival = timeToArrival(of: encounter)
-        guard arrival <= RunTuning.ringLead else { return nil }
-        return Ring(kind: encounter.kind, progress: min(1, max(0, 1 - arrival / RunTuning.ringLead)))
+        let away = timeToArrival(of: encounter)
+        guard away <= RunTuning.promptLead else { return nil }
+        return Upcoming(kind: encounter.kind, isElevated: encounter.isElevated, move: encounter.move, secondsAway: max(0, away))
     }
 
     func timeToArrival(of encounter: Encounter) -> Double {

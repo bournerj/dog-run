@@ -4,6 +4,7 @@ import SwiftUI
 
 struct RunScreen: View {
     @State var viewModel: any RunViewModel
+    @State private var isTouching = false
 
     var body: some View {
         let state = viewModel.state
@@ -19,9 +20,7 @@ struct RunScreen: View {
                 )
                 accessibleTapTarget
                 Spacer()
-                if let ring = state.run.ring, state.run.phase == .running {
-                    DSTimingRing(progress: ring.progress, isSlowDown: ring.kind.isSlowDown)
-                }
+                Spacer()
                 Spacer()
                 Spacer()
                 promptView(state)
@@ -33,15 +32,15 @@ struct RunScreen: View {
         }
         .task { await frameLoop() }
         .sensoryFeedback(trigger: state.outcome?.sequence) { _, _ in
-            switch state.outcome?.grade {
-            case .perfect: .success
-            case .good: .impact
-            case .miss: .warning
+            switch state.outcome?.result {
+            case .collected: .success
+            case .dodged: .impact
+            case .hit: .warning
             case nil: nil
             }
         }
         .onChange(of: state.outcome) { _, outcome in
-            if let outcome { announce(RunStrings.outcome(outcome.grade)) }
+            if let outcome { announce(RunStrings.outcome(outcome.result)) }
         }
         .onChange(of: state.prompt) { _, prompt in
             if let prompt { announce(spoken(prompt)) }
@@ -53,13 +52,26 @@ struct RunScreen: View {
 
     // MARK: Pieces
 
-    /// For everyone who can see: the whole screen is one big tap target.
+    /// For everyone who can see: the whole screen is one big touch target.
+    /// A quick touch jumps; holding ducks.
     private var tapLayer: some View {
         Rectangle()
             .fill(.clear)
             .contentShape(Rectangle())
             .ignoresSafeArea()
-            .onTapGesture { viewModel.tap() }
+            .gesture(
+                DragGesture(minimumDistance: DSSpacing.none)
+                    .onChanged { _ in
+                        if !isTouching {
+                            isTouching = true
+                            viewModel.touchDown()
+                        }
+                    }
+                    .onEnded { _ in
+                        isTouching = false
+                        viewModel.touchUp()
+                    }
+            )
             .accessibilityHidden(true)
     }
 
@@ -85,7 +97,7 @@ struct RunScreen: View {
         } else if let outcome = state.outcome {
             VStack {
                 Spacer()
-                DSOutcomeBadge(RunStrings.outcome(outcome.grade), tone: tone(outcome.grade))
+                DSOutcomeBadge(RunStrings.outcome(outcome.result), tone: tone(outcome.result))
                     .transition(.scale.combined(with: .opacity))
                 Spacer()
                 Spacer()
@@ -99,12 +111,12 @@ struct RunScreen: View {
     @ViewBuilder
     private func promptView(_ state: RunScreenState) -> some View {
         switch state.prompt {
-        case .ahead(let kind):
-            DSPromptPill(kind.isSlowDown ? .slow : .boost, text: RunStrings.prompt(for: kind))
+        case .ahead(let kind, let isElevated):
+            DSPromptPill(kind.isSlowDown ? .slow : .boost, text: RunStrings.prompt(for: kind, isElevated: isElevated))
         case .riding(let seconds):
             DSPromptPill(.boost, text: RunStrings.riding(seconds), spoken: RunStrings.ridingAccessibility(seconds))
-        case .waiting:
-            DSPromptPill(.boost, text: RunStrings.waiting)
+        case .waiting(let move):
+            DSPromptPill(.boost, text: RunStrings.waiting(move))
         case nil:
             EmptyView()
         }
@@ -127,19 +139,19 @@ struct RunScreen: View {
 
     // MARK: Helpers
 
-    private func tone(_ grade: TapGrade) -> DSOutcomeBadge.Tone {
-        switch grade {
-        case .perfect: .perfect
-        case .good: .good
-        case .miss: .miss
+    private func tone(_ result: EncounterResult) -> DSOutcomeBadge.Tone {
+        switch result {
+        case .collected: .collected
+        case .dodged: .dodged
+        case .hit: .hit
         }
     }
 
     private func spoken(_ prompt: RunScreenState.Prompt) -> LocalizedStringResource {
         switch prompt {
-        case .ahead(let kind): RunStrings.prompt(for: kind)
+        case .ahead(let kind, let isElevated): RunStrings.prompt(for: kind, isElevated: isElevated)
         case .riding(let seconds): RunStrings.ridingAccessibility(seconds)
-        case .waiting: RunStrings.waiting
+        case .waiting(let move): RunStrings.waiting(move)
         }
     }
 

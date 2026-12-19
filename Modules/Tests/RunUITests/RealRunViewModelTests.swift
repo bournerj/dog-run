@@ -18,6 +18,7 @@ import Testing
             startRun: components.startRun,
             advanceRun: components.advanceRun,
             tapInRun: SpyTapInRun(wrapped: components.tapInRun, spy: tapSpy),
+            duckInRun: components.duckInRun,
             onFinished: onFinished,
             onQuit: onQuit
         )
@@ -113,14 +114,57 @@ import Testing
         #expect(finished.value == 1)
     }
 
-    @Test func aTapMakesTheDogHop() {
+    @Test func aTapMakesTheDogJump() {
         let sut = makeSUT()
+        for _ in 0..<40 { sut.advance(by: 0.1) }
+
+        sut.touchDown()
+        sut.touchUp()
+        sut.advance(by: 0.1)
+        sut.advance(by: 0.1)
+
+        #expect(sut.state.scene.height > 0.3)
+    }
+
+    @Test func aQuickTouchJumpsOnRelease() {
+        let spy = TapSpy()
+        let sut = makeSUT(tapSpy: spy)
         for _ in 0..<31 { sut.advance(by: 0.1) }
 
-        sut.tap()
+        sut.touchDown()
         sut.advance(by: 0.05)
+        #expect(spy.count == 0)
+        sut.touchUp()
 
-        #expect(sut.state.scene.hop != nil)
+        #expect(spy.count == 1)
+    }
+
+    @Test func holdingTheScreenDucksUntilRelease() {
+        let spy = TapSpy()
+        let sut = makeSUT(tapSpy: spy)
+        for _ in 0..<31 { sut.advance(by: 0.1) }
+
+        sut.touchDown()
+        sut.advance(by: 0.1)
+        sut.advance(by: 0.1)
+        #expect(sut.state.scene.isDucking)
+
+        sut.touchUp()
+        sut.advance(by: 0.02)
+
+        #expect(!sut.state.scene.isDucking)
+        #expect(spy.count == 0)
+    }
+
+    @Test func aTouchBeforeGoCountsAtOnce() {
+        let spy = TapSpy()
+        let sut = makeSUT(tapSpy: spy)
+
+        sut.touchDown()
+
+        #expect(spy.count == 1)
+        sut.touchUp()
+        #expect(spy.count == 1)
     }
 
     @Test func theScenePlacesEveryEncounterOfTheCourse() {
@@ -136,16 +180,17 @@ import Testing
         for _ in 0..<600 { sut.advance(by: 0.1) }
 
         #expect(sut.state.run.isWaitingForTap)
-        #expect(sut.state.prompt == .waiting)
+        #expect(sut.state.prompt == .waiting(.jump))
     }
 
-    @Test func aTapResultShowsForAMoment() {
+    @Test func aResultShowsForAMoment() {
         let sut = makeSUT(assist: .waitForMe)
         for _ in 0..<600 { sut.advance(by: 0.1) }
 
         sut.tap()
+        for _ in 0..<8 { sut.advance(by: 0.1) }
 
-        #expect(sut.state.outcome?.grade == .perfect)
+        #expect(sut.state.outcome?.result == .dodged)
         for _ in 0..<12 { sut.advance(by: 0.1) }
         #expect(sut.state.outcome == nil)
     }

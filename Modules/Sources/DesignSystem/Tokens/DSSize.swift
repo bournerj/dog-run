@@ -13,9 +13,6 @@ public enum DSSize {
     public static let star: CGFloat = 22
     public static let resultStar: CGFloat = 48
     public static let icon: CGFloat = 24
-    /// The ring that closes around an encounter.
-    public static let ring: CGFloat = 150
-    public static let ringStroke: CGFloat = 4
     /// The widest a card may be, so it stays a card on iPad.
     public static let cardMaxWidth: CGFloat = 480
     /// The widest content may be on iPad.

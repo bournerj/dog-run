@@ -105,7 +105,7 @@ final class SceneRig {
             entity.position = [0, 0, z]
             if obstacle.kind == .food {
                 entity.orientation = simd_quatf(angle: distance * 0.6, axis: [0, 1, 0])
-                entity.position.y = 0.12 * sin(distance * 0.5)
+                entity.position.y = (obstacle.isElevated ? 1.0 : 0) + 0.12 * sin(distance * 0.5)
             }
             if obstacle.kind == .cheetah {
                 // The cheetah waits facing the dog's way, stretching its legs.
@@ -142,16 +142,18 @@ final class SceneRig {
         let riding = model.isRidingCheetah
         dog.cheetah.isEnabled = riding
         // Biscuit sits up on the cheetah and rests; otherwise he runs.
-        let hopHeight: Float = model.hop.map { 0.95 * sin(.pi * Float($0)) } ?? 0
+        let hopHeight = 1.1 * Float(model.height)
         let onTreadmill: Float = model.showsStartTreadmill && model.distance < 1.7 ? 0.26 : 0
         let bob: Float = model.pace > 0 ? abs(sin(stride * 2.0)) * 0.06 : 0
         dog.body.position = [0, (riding ? 0.78 : onTreadmill) + hopHeight + bob, riding ? 0.05 : 0]
         dog.body.orientation = simd_quatf(angle: model.pace > 0 ? sin(stride * 2.0) * 0.03 : 0, axis: [1, 0, 0])
+        // Ducking squashes the dog toward the ground.
+        dog.body.scale = [1, model.isDucking ? 0.55 : 1, 1]
         let swing: Float = riding ? 0 : min(1, Float(model.pace)) * 0.85
         for (index, leg) in dog.legs.enumerated() {
             // Diagonal pairs move together, like a trot.
             let phase = stride * 2.0 + (index == 0 || index == 3 ? 0 : .pi)
-            let tuck: Float = model.hop != nil ? -0.6 : 0
+            let tuck: Float = model.height > 0.05 ? -0.6 : 0
             leg.orientation = simd_quatf(angle: sin(phase) * swing + tuck, axis: [1, 0, 0])
             leg.isEnabled = !riding
         }

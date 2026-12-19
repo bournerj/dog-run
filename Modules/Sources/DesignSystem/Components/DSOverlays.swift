@@ -43,12 +43,12 @@ public struct DSCountdown: View {
     }
 }
 
-/// A short word that pops up after a tap: Perfect!, Good, Missed.
+/// A short word that pops up after a tap: Boost!, Dodged!, Bonk!.
 public struct DSOutcomeBadge: View {
     public enum Tone {
-        case perfect
-        case good
-        case miss
+        case collected
+        case dodged
+        case hit
     }
 
     private let text: LocalizedStringResource
@@ -61,10 +61,10 @@ public struct DSOutcomeBadge: View {
 
     public var body: some View {
         Text(text)
-            .dsTextStyle(.heading, color: tone == .miss ? DSColor.onSlow : DSColor.onBoost)
+            .dsTextStyle(.heading, color: tone == .hit ? DSColor.onSlow : DSColor.onBoost)
             .padding(.horizontal, DSSpacing.l)
             .padding(.vertical, DSSpacing.xs)
-            .background(tone == .miss ? DSColor.slow : DSColor.boost, in: Capsule())
+            .background(tone == .hit ? DSColor.slow : DSColor.boost, in: Capsule())
     }
 }
 
@@ -115,35 +115,5 @@ public struct DSBadge: View {
             .padding(.horizontal, DSSpacing.s)
             .padding(.vertical, DSSpacing.xxs)
             .background(DSColor.boost, in: Capsule())
-    }
-}
-
-/// The ring that closes around the next obstacle. It closes in on `target`;
-/// a tap while it is near the target is Perfect.
-public struct DSTimingRing: View {
-    private let progress: Double
-    private let isSlowDown: Bool
-    @ScaledMetric(relativeTo: .body) private var size = DSSize.ring
-
-    /// `progress` runs from 0 (just appeared) to 1 (the dog is there).
-    public init(progress: Double, isSlowDown: Bool) {
-        self.progress = progress
-        self.isSlowDown = isSlowDown
-    }
-
-    public var body: some View {
-        let tint = isSlowDown ? DSColor.slow : DSColor.boost
-        ZStack {
-            Circle().strokeBorder(DSColor.onAccent, lineWidth: DSSize.ringStroke)
-            Circle()
-                .strokeBorder(tint, style: StrokeStyle(lineWidth: DSSize.ringStroke, dash: [DSSpacing.s, DSSpacing.xs]))
-                .scaleEffect(0.62)
-            Circle()
-                .strokeBorder(DSColor.onAccent.opacity(0.9), lineWidth: DSSize.ringStroke)
-                .scaleEffect(1.6 - 0.98 * progress)
-                .opacity(progress < 0.02 ? 0 : 1)
-        }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
     }
 }

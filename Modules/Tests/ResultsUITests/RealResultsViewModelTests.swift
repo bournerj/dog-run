@@ -9,7 +9,7 @@ import Testing
     private let run = RunComponentAssembler()
     private let progress = ProgressComponentAssembler(cacheProvider: TestCacheProvider())
 
-    private var level: Level { run.getLevels()[0] }  // par 48 s, gold 40 s
+    private var level: Level { run.getLevels()[0] }  // par 46 s, gold 40 s
 
     private func makeSUT(
         time: Duration,
@@ -30,7 +30,7 @@ import Testing
     }
 
     @Test func nothingToShowUntilLoaded() {
-        #expect(makeSUT(time: .seconds(45)).state == nil)
+        #expect(makeSUT(time: .seconds(44)).state == nil)
     }
 
     @Test func slowFinishEarnsOneStarAndSaysWhatBeatsPar() {
@@ -38,11 +38,11 @@ import Testing
         sut.load()
 
         #expect(sut.state?.stars == 1)
-        #expect(sut.state?.detail == .oneStar(toBeat: .seconds(48)))
+        #expect(sut.state?.detail == .oneStar(toBeat: .seconds(46)))
     }
 
     @Test func parFinishEarnsTwoStars() {
-        let sut = makeSUT(time: .seconds(45))
+        let sut = makeSUT(time: .seconds(44))
         sut.load()
 
         #expect(sut.state?.stars == 2)
@@ -58,7 +58,7 @@ import Testing
     }
 
     @Test func firstFinishIsMarkedAsSuch() {
-        let sut = makeSUT(time: .seconds(45))
+        let sut = makeSUT(time: .seconds(44))
         sut.load()
 
         #expect(sut.state?.badge == .firstFinish)
@@ -74,23 +74,23 @@ import Testing
 
     @Test func slowerSecondFinishHasNoBadge() {
         _ = progress.recordRunResult(course: 1, time: .seconds(40), stars: 3)
-        let sut = makeSUT(time: .seconds(45))
+        let sut = makeSUT(time: .seconds(44))
         sut.load()
 
         #expect(sut.state?.badge == nil)
     }
 
     @Test func loadingTwiceSavesTheRunOnce() {
-        let sut = makeSUT(time: .seconds(45))
+        let sut = makeSUT(time: .seconds(44))
         sut.load()
         sut.load()
 
         #expect(sut.state?.badge == .firstFinish)
-        #expect(progress.getProgress().courses[1]?.bestTime == .seconds(45))
+        #expect(progress.getProgress().courses[1]?.bestTime == .seconds(44))
     }
 
     @Test func theNextCourseIsOfferedWhenOpen() {
-        let sut = makeSUT(time: .seconds(45))
+        let sut = makeSUT(time: .seconds(44))
         sut.load()
 
         #expect(sut.state?.next?.number == 2)
@@ -101,7 +101,7 @@ import Testing
         _ = progress.recordRunResult(course: 2, time: .seconds(60), stars: 1)
         let sut = RealResultsViewModel(
             level: run.getLevels()[2],
-            time: .seconds(80),
+            time: .seconds(90),
             getLevels: run.getLevels,
             getProgress: progress.getProgress,
             recordRunResult: progress.recordRunResult,

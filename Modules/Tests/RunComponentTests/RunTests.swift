@@ -88,78 +88,198 @@ import Testing
         #expect(plain.speed < boosted.speed || plain.effects.isEmpty)
     }
 
-    // MARK: Encounters
+    // MARK: Jumping and ducking
 
-    @Test func perfectTapOverATurtleCostsNothing() {
-        var state = run(assembler.startRun(level: level(.turtle), assist: .standard), seconds: 3.5)
-        state = advance(state, untilArrival: 0.05)
+    /// A run that has just started at GO, with one encounter.
+    private func running(_ kind: EncounterKind, elevated: Bool = false, at position: Double = 120, length: Double = 400, assist: TimingAssist = .standard) -> RunState {
+        let course = Level(
+            number: 1,
+            length: length,
+            parTime: .seconds(30),
+            goldTime: .seconds(20),
+            starsToUnlock: 0,
+            encounters: [Encounter(kind: kind, position: position, isElevated: elevated)]
+        )
+        return run(assembler.startRun(level: course, assist: assist), seconds: 3.5)
+    }
+
+    /// Taps so the top of the jump is over the encounter.
+    private func jumpOver(_ state: RunState) -> RunState {
+        assembler.tapInRun(advance(state, untilArrival: 0.31))
+    }
+
+    @Test func aTapMakesTheDogJump() {
+        var state = running(.turtle)
         state = assembler.tapInRun(state)
+        state = run(state, seconds: 0.3)
 
-        #expect(state.lastOutcome?.grade == .perfect)
+        #expect(state.isAirborne)
+        state = run(state, seconds: 0.5)
+        #expect(state.jumpProgress == nil)
+        #expect(state.height == 0)
+    }
+
+    @Test func jumpingOverATurtleCostsNothing() {
+        var state = jumpOver(running(.turtle))
+        state = run(state, seconds: 1)
+
+        #expect(state.lastOutcome?.result == .dodged)
         #expect(state.effects.allSatisfy { $0.delta > 0 })
     }
 
-    @Test func missingATurtleSlowsTheDog() {
-        var state = run(assembler.startRun(level: level(.turtle), assist: .standard), seconds: 3.5)
-        state = advance(state, untilArrival: -0.5)
+    @Test func runningIntoATurtleSlowsTheDog() {
+        var state = advance(running(.turtle), untilArrival: -0.3)
         state = run(state, seconds: 0.1)
 
-        #expect(state.lastOutcome?.grade == .miss)
+        #expect(state.lastOutcome?.result == .hit)
         #expect(state.effects.contains { $0.delta == -0.30 })
     }
 
-    @Test func tapTooEarlyIsAMiss() {
-        var state = run(assembler.startRun(level: level(.snail), assist: .standard), seconds: 3.5)
-        state = advance(state, untilArrival: 1.1)
-        state = assembler.tapInRun(state)
+    @Test func aSnailSlowsTheDogByTwentyPercent() {
+        var state = advance(running(.snail), untilArrival: -0.2)
+        state = run(state, seconds: 0.1)
 
-        #expect(state.lastOutcome?.grade == .miss)
+        #expect(state.effects.contains { $0.delta == -0.20 })
     }
 
-    @Test func tapWithNoRingYetDoesNothing() {
-        var state = run(assembler.startRun(level: level(.snail, at: 150), assist: .standard), seconds: 4)
+    @Test func jumpingTooEarlyLandsOnTheTurtle() {
+        var state = assembler.tapInRun(advance(running(.turtle), untilArrival: 0.9))
+        state = run(state, seconds: 1.5)
+
+        #expect(state.lastOutcome?.result == .hit)
+    }
+
+    @Test func jumpingTooLateRunsIntoTheTurtle() {
+        var state = assembler.tapInRun(advance(running(.turtle), untilArrival: 0.02))
+        state = run(state, seconds: 1.5)
+
+        #expect(state.lastOutcome?.result == .hit)
+    }
+
+    @Test func standingUnderASlothIsAHit() {
+        var state = advance(running(.sloth), untilArrival: -0.3)
+        state = run(state, seconds: 0.1)
+
+        #expect(state.lastOutcome?.result == .hit)
+        #expect(state.effects.contains { $0.delta == -0.45 })
+    }
+
+    @Test func duckingUnderASlothClearsIt() {
+        var state = assembler.duckInRun(advance(running(.sloth), untilArrival: 0.5), isDucking: true)
+        #expect(state.isDucking)
+        state = advance(state, untilArrival: -0.5)
+        state = assembler.duckInRun(run(state, seconds: 0.3), isDucking: false)
+        state = run(state, seconds: 0.5)
+
+        #expect(state.lastOutcome?.result == .dodged)
+        #expect(state.effects.allSatisfy { $0.delta > 0 })
+    }
+
+    @Test func jumpingIntoASlothIsAHit() {
+        var state = jumpOver(running(.sloth))
+        state = run(state, seconds: 1)
+
+        #expect(state.lastOutcome?.result == .hit)
+    }
+
+    @Test func duckingDoesNotWorkInTheAir() {
+        var state = assembler.tapInRun(running(.turtle))
+        state = assembler.duckInRun(run(state, seconds: 0.1), isDucking: true)
+
+        #expect(!state.isDucking)
+        state = run(state, seconds: 1)
+        #expect(state.isDucking)
+    }
+
+    @Test func aTapJustBeforeLandingJumpsAgain() {
+        var state = assembler.tapInRun(running(.turtle, at: 300))
+        state = run(state, seconds: 0.5)
         state = assembler.tapInRun(state)
+        state = run(state, seconds: 0.2)
+
+        #expect(state.jumpProgress != nil)
+        #expect(state.jumpProgress! < 0.5)
+    }
+
+    // MARK: Pick-ups
+
+    @Test func runningThroughFoodGivesABoost() {
+        var state = advance(running(.food), untilArrival: -0.2)
+        state = run(state, seconds: 0.1)
+
+        #expect(state.lastOutcome?.result == .collected)
+        #expect(state.effects.contains { $0.delta == 0.30 })
+    }
+
+    @Test func jumpingOverGroundFoodMissesIt() {
+        var state = jumpOver(running(.food))
+        state = run(state, seconds: 1)
+
+        #expect(state.lastOutcome == nil)
+        #expect(state.effects.allSatisfy { $0.remaining < 3 })
+    }
+
+    @Test func floatingFoodNeedsAJump() {
+        var jumped = jumpOver(running(.food, elevated: true))
+        jumped = run(jumped, seconds: 1)
+        var ran = advance(running(.food, elevated: true), untilArrival: -1.5)
+        ran = run(ran, seconds: 0.5)
+
+        #expect(jumped.lastOutcome?.result == .collected)
+        #expect(ran.lastOutcome == nil)
+    }
+
+    @Test func runningOverATreadmillBoostsForSixSeconds() {
+        var state = advance(running(.treadmill), untilArrival: -0.2)
+        state = run(state, seconds: 0.1)
+
+        #expect(state.effects.contains { $0.delta == 0.40 && $0.remaining > 5.5 })
+    }
+
+    @Test func jumpingOverATreadmillMissesIt() {
+        var state = jumpOver(running(.treadmill))
+        state = run(state, seconds: 1.2)
 
         #expect(state.lastOutcome == nil)
     }
 
-    @Test func foodGivesABoostEvenWhenMissed() {
-        var state = run(assembler.startRun(level: level(.food), assist: .standard), seconds: 3.5)
-        state = advance(state, untilArrival: -0.6)
+    @Test func cheetahRideGivesDoubleSpeedForFiveSeconds() {
+        var state = advance(running(.cheetah, length: 600), untilArrival: -0.2)
         state = run(state, seconds: 0.1)
 
-        #expect(state.lastOutcome?.grade == .miss)
-        #expect(state.effects.contains { $0.delta == 0.10 })
-    }
-
-    @Test func cheetahRideGivesDoubleSpeedForFiveSeconds() {
-        var state = run(assembler.startRun(level: level(.cheetah, length: 600), assist: .standard), seconds: 3.5)
-        state = advance(state, untilArrival: 0.05)
-        state = assembler.tapInRun(state)
-
         #expect(state.isRidingCheetah)
-        #expect(state.rideRemaining == 5)
+        #expect(state.rideRemaining! > 4.5)
         state = run(state, seconds: 5.5)
         #expect(!state.isRidingCheetah)
     }
 
-    @Test func aMissedCheetahRunsPast() {
-        var state = run(assembler.startRun(level: level(.cheetah), assist: .standard), seconds: 3.5)
-        state = advance(state, untilArrival: -0.6)
-        state = run(state, seconds: 0.1)
+    @Test func aCheetahOnTheGroundIsMissedByJumping() {
+        var state = jumpOver(running(.cheetah))
+        state = run(state, seconds: 1.2)
 
-        #expect(state.lastOutcome?.grade == .miss)
         #expect(!state.isRidingCheetah)
+    }
+
+    @Test func obstaclesAreSkippedWhileRidingACheetah() {
+        let course = Level(
+            number: 1, length: 600, parTime: .seconds(30), goldTime: .seconds(20), starsToUnlock: 0,
+            encounters: [Encounter(kind: .cheetah, position: 80), Encounter(kind: .turtle, position: 130)]
+        )
+        var state = run(assembler.startRun(level: course, assist: .standard), seconds: 3.5)
+        state = run(state, seconds: 9)
+
+        #expect(state.settledEncounters == 2)
+        #expect(state.lastOutcome?.kind == .cheetah)
     }
 
     @Test func speedStaysBetweenFloorAndCeiling() {
         let course = Level(
             number: 1,
-            length: 2000,
+            length: 4000,
             parTime: .seconds(300),
             goldTime: .seconds(200),
             starsToUnlock: 0,
-            encounters: [Encounter(kind: .sloth, position: 70), Encounter(kind: .sloth, position: 75), Encounter(kind: .sloth, position: 80)]
+            encounters: [Encounter(kind: .sloth, position: 100), Encounter(kind: .sloth, position: 106), Encounter(kind: .sloth, position: 112)]
         )
         var state = run(assembler.startRun(level: course, assist: .standard), seconds: 3.5)
         var slowest = 1.0
@@ -172,26 +292,35 @@ import Testing
         #expect(state.speed <= 2.0)
     }
 
+    @Test func theDogRunsAtSixteenMetresASecond() {
+        let course = level(.food, at: 150, length: 400)
+        var state = run(assembler.startRun(level: course, assist: .standard), seconds: 3.0)
+        state = run(state, seconds: 4)
+        // 100% speed plus the +25% for no launch tap, easing in.
+        #expect(state.distance > 16 * 4 * 1.0)
+        #expect(state.distance < 16 * 4 * 1.3)
+    }
+
     // MARK: Timing assist
 
-    @Test func wideWindowForgivesANearMiss() {
-        var state = run(assembler.startRun(level: level(.turtle), assist: .wide), seconds: 3.5)
-        state = advance(state, untilArrival: 0.20)
-        state = assembler.tapInRun(state)
+    @Test func wideClearancesForgiveMoreNearMisses() {
+        // Jumps a touch late, across a range of timings.
+        func dodges(_ assist: TimingAssist) -> [Bool] {
+            stride(from: 0.06, through: 0.2, by: 0.01).map { arrival in
+                var state = assembler.tapInRun(advance(running(.turtle, assist: assist), untilArrival: arrival))
+                state = run(state, seconds: 1.5)
+                return state.lastOutcome?.result == .dodged
+            }
+        }
+        let standard = dodges(.standard)
+        let wide = dodges(.wide)
 
-        #expect(state.lastOutcome?.grade == .perfect)
+        #expect(wide.filter { $0 }.count > standard.filter { $0 }.count)
+        #expect(zip(standard, wide).allSatisfy { !$0 || $1 })
     }
 
-    @Test func standardWindowDoesNotForgiveThatTap() {
-        var state = run(assembler.startRun(level: level(.turtle), assist: .standard), seconds: 3.5)
-        state = advance(state, untilArrival: 0.20)
-        state = assembler.tapInRun(state)
-
-        #expect(state.lastOutcome?.grade == .good)
-    }
-
-    @Test func waitForMePausesUntilTheTap() {
-        var state = run(assembler.startRun(level: level(.turtle), assist: .waitForMe), seconds: 3.5)
+    @Test func waitForMeStopsAtAnObstacleUntilTheTap() {
+        var state = running(.turtle, assist: .waitForMe)
         state = run(state, seconds: 20)
         let paused = state
 
@@ -199,8 +328,40 @@ import Testing
         #expect(run(state, seconds: 5) == paused)
 
         state = assembler.tapInRun(state)
-        #expect(state.lastOutcome?.grade == .perfect)
+        state = run(state, seconds: 1.5)
+        #expect(state.lastOutcome?.result == .dodged)
         #expect(!state.isWaitingForTap)
+    }
+
+    @Test func waitForMeDucksForTheSloth() {
+        var state = running(.sloth, assist: .waitForMe)
+        state = run(state, seconds: 20)
+        #expect(state.isWaitingForTap)
+
+        state = assembler.tapInRun(state)
+        state = run(state, seconds: 1.5)
+
+        #expect(state.lastOutcome?.result == .dodged)
+    }
+
+    @Test func waitForMeDoesNotStopForGroundFood() {
+        var state = running(.food, assist: .waitForMe)
+        state = run(state, seconds: 20)
+
+        #expect(!state.isWaitingForTap)
+        #expect(state.lastOutcome?.result == .collected)
+    }
+
+    // MARK: Hints
+
+    @Test func theNextThingIsAnnouncedAShortWhileBefore() {
+        var state = running(.sloth)
+        #expect(state.upcoming == nil)
+
+        state = advance(state, untilArrival: 1.5)
+
+        #expect(state.upcoming?.kind == .sloth)
+        #expect(state.upcoming?.move == .duck)
     }
 
     // MARK: Finish
@@ -212,8 +373,8 @@ import Testing
 
         #expect(state.phase == .finished)
         #expect(state.distance == 100)
-        #expect((state.finishTime ?? .zero) > .seconds(5))
-        #expect((state.finishTime ?? .zero) < .seconds(15))
+        #expect((state.finishTime ?? .zero) > .seconds(3))
+        #expect((state.finishTime ?? .zero) < .seconds(10))
     }
 
     @Test func aFinishedRunStaysFinished() {
@@ -248,7 +409,7 @@ import Testing
         // Full speed with no boosts must still get gold within reach: the
         // course is not longer than gold time at 1.4x speed.
         for level in assembler.getLevels() {
-            #expect(level.length / (8.0 * 1.4) <= level.goldTime / .seconds(1))
+            #expect(level.length / (16.0 * 1.4) <= level.goldTime / .seconds(1))
         }
     }
 

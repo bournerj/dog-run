@@ -1,192 +1,186 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "" : {
-
-    },
-    "%lld" : {
-
-    },
-    "ds.action.pause" : {
-      "comment" : "VoiceOver label for the round pause button on the Run screen. The button shows only an icon.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pause"
+  "sourceLanguage": "en",
+  "strings": {
+    "ds.action.pause": {
+      "comment": "VoiceOver label for the round pause button on the Run screen. The button shows only an icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
           }
         }
       }
     },
-    "ds.course.locked" : {
-      "comment" : "Spoken by VoiceOver for the padlock beside a course that is not open yet.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Locked"
+    "ds.course.locked": {
+      "comment": "Spoken by VoiceOver for the padlock beside a course that is not open yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked"
           }
         }
       }
     },
-    "ds.course.name.1" : {
-      "comment" : "Name of the first course, a grassy meadow.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Meadow Dash"
+    "ds.course.name.1": {
+      "comment": "Name of the first course, a grassy meadow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meadow Dash"
           }
         }
       }
     },
-    "ds.course.name.2" : {
-      "comment" : "Name of the second course, a park with puddles.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puddle Park"
+    "ds.course.name.2": {
+      "comment": "Name of the second course, a park with puddles.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puddle Park"
           }
         }
       }
     },
-    "ds.course.name.3" : {
-      "comment" : "Name of the third course, along a beach.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sunny Beach"
+    "ds.course.name.3": {
+      "comment": "Name of the third course, along a beach.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunny Beach"
           }
         }
       }
     },
-    "ds.course.name.4" : {
-      "comment" : "Name of the fourth course, in a jungle.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jungle Loop"
+    "ds.course.name.4": {
+      "comment": "Name of the fourth course, in a jungle.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jungle Loop"
           }
         }
       }
     },
-    "ds.course.name.5" : {
-      "comment" : "Name of the fifth course, high in the trees.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Treetop Trail"
+    "ds.course.name.5": {
+      "comment": "Name of the fifth course, high in the trees.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treetop Trail"
           }
         }
       }
     },
-    "ds.hud.course_progress" : {
-      "comment" : "Spoken by VoiceOver for the thin bar under the speed meter. %lld is how far along the course the dog is.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld percent of the course"
+    "ds.hud.course_progress": {
+      "comment": "Spoken by VoiceOver for the thin bar under the speed meter. %lld is how far along the course the dog is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld percent of the course"
           }
         }
       }
     },
-    "ds.hud.speed" : {
-      "comment" : "Tiny label above the speed meter in the Run screen's top bar. Capital letters, one word.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SPEED"
+    "ds.hud.speed": {
+      "comment": "Tiny label above the speed meter in the Run screen's top bar. Capital letters, one word.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SPEED"
           }
         }
       }
     },
-    "ds.hud.speed_accessibility" : {
-      "comment" : "Spoken by VoiceOver for the speed meter. %lld is the speed, where 100 is normal.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speed %lld percent"
+    "ds.hud.speed_accessibility": {
+      "comment": "Spoken by VoiceOver for the speed meter. %lld is the speed, where 100 is normal.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed %lld percent"
           }
         }
       }
     },
-    "ds.hud.time_accessibility" : {
-      "comment" : "Spoken by VoiceOver for the run clock. %@ is the time, for example 12.4 seconds.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Time %@"
+    "ds.hud.time_accessibility": {
+      "comment": "Spoken by VoiceOver for the run clock. %@ is the time, for example 12.4 seconds.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time %@"
           }
         }
       }
     },
-    "ds.prompt.boost_mark" : {
-      "comment" : "Spoken by VoiceOver before a hint about something that speeds the dog up. Paired with an up arrow, so colour is not the only sign.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Speed up"
+    "ds.prompt.boost_mark": {
+      "comment": "Spoken by VoiceOver before a hint about something that speeds the dog up. Paired with an up arrow, so colour is not the only sign.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed up"
           }
         }
       }
     },
-    "ds.prompt.slow_mark" : {
-      "comment" : "Spoken by VoiceOver before a hint about something that slows the dog down. Paired with a down arrow, so colour is not the only sign.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Slow down"
+    "ds.prompt.slow_mark": {
+      "comment": "Spoken by VoiceOver before a hint about something that slows the dog down. Paired with a down arrow, so colour is not the only sign.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow down"
           }
         }
       }
     },
-    "ds.stars.earned" : {
-      "comment" : "Spoken by VoiceOver for a row of three stars. %lld is how many are filled, 0 to 3.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld of 3 stars"
+    "ds.stars.earned": {
+      "comment": "Spoken by VoiceOver for a row of three stars. %lld is how many are filled, 0 to 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of 3 stars"
           }
         }
       }
     },
-    "ds.state.loading" : {
-      "comment" : "Spoken by VoiceOver for the spinner inside a button that is busy.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loading"
+    "ds.state.loading": {
+      "comment": "Spoken by VoiceOver for the spinner inside a button that is busy.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

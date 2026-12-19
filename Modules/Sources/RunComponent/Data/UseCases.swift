@@ -19,3 +19,9 @@ struct TapInRunUseCase: TapInRun {
         RunEngine.tap(state)
     }
 }
+
+struct DuckInRunUseCase: DuckInRun {
+    func callAsFunction(_ state: RunState, isDucking: Bool) -> RunState {
+        RunEngine.setDucking(state, isDucking)
+    }
+}

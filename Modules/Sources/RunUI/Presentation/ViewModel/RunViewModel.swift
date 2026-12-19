@@ -5,14 +5,14 @@ import RunComponent
 /// What the Run screen shows. Plain values, so tests can compare them.
 public struct RunScreenState: Equatable {
     public enum Prompt: Equatable {
-        case ahead(EncounterKind)
+        case ahead(EncounterKind, isElevated: Bool)
         case riding(secondsLeft: Int)
-        case waiting
+        case waiting(Move?)
     }
 
     public struct Outcome: Equatable {
         public let sequence: Int
-        public let grade: TapGrade
+        public let result: EncounterResult
     }
 
     public var run: RunState
@@ -27,8 +27,12 @@ public struct RunScreenState: Equatable {
 
 public protocol RunViewModel: AnyObject, Observable {
     var state: RunScreenState { get }
-    /// The player's tap.
+    /// The player's tap: a jump (and the launch on GO). For VoiceOver and Switch Control.
     func tap()
+    /// A finger went down on the screen. A quick touch jumps; holding ducks.
+    func touchDown()
+    /// The finger came up.
+    func touchUp()
     func pause()
     func resume()
     func restart()

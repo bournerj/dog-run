@@ -15,7 +15,12 @@ public protocol AdvanceRun: Sendable {
     func callAsFunction(_ state: RunState, by seconds: Double) -> RunState
 }
 
-/// The player's one input: a tap.
+/// The player's tap: the launch on GO, then a jump.
 public protocol TapInRun: Sendable {
     func callAsFunction(_ state: RunState) -> RunState
+}
+
+/// The player starts or stops holding to duck.
+public protocol DuckInRun: Sendable {
+    func callAsFunction(_ state: RunState, isDucking: Bool) -> RunState
 }

@@ -1,3 +1,5 @@
+import Foundation
+
 /// The rules of a run. All of them live here; the use cases just call it.
 enum RunEngine {
     static func start(level: Level, assist: TimingAssist) -> RunState {
@@ -10,10 +12,10 @@ enum RunEngine {
         guard state.phase != .finished, seconds > 0 else { return state }
         var state = state
         // Long frames (a pause, a hiccup) are cut into small steps so nothing
-        // is skipped over.
+        // is skipped over: at full speed the dog covers over a metre in 1/30 s.
         var remaining = seconds
         while remaining > 0, state.phase != .finished {
-            let step = min(remaining, 1.0 / 30)
+            let step = min(remaining, 1.0 / 60)
             tick(&state, step)
             remaining -= step
         }
@@ -21,9 +23,6 @@ enum RunEngine {
     }
 
     private static func tick(_ state: inout RunState, _ dt: Double) {
-        if let sinceTap = state.sinceTap {
-            state.sinceTap = sinceTap + dt > 1 ? nil : sinceTap + dt
-        }
         let wasCountingDown = state.clock < 0
         if state.isWaitingForTap { return }
 
@@ -37,8 +36,8 @@ enum RunEngine {
         guard state.phase == .running else { return }
 
         updateEffects(&state, dt)
-        let metres = RunTuning.baseSpeed * state.speed * dt
-        state.distance += metres
+        updateBody(&state, dt)
+        state.distance += RunTuning.baseSpeed * state.speed * dt
         updateRide(&state, dt)
         settleEncounters(&state)
 
@@ -65,39 +64,119 @@ enum RunEngine {
         state.rideRemaining = rideRemaining - dt > 0 ? rideRemaining - dt : nil
     }
 
-    // MARK: Encounters
-
-    private static func windows(_ state: RunState) -> (perfect: Double, good: Double) {
-        let scale = state.assist == .wide ? RunTuning.wideScale : 1
-        return (RunTuning.perfectWindow * scale, RunTuning.goodWindow * scale)
+    /// Moves the dog's jump along and decides whether it is crouching.
+    private static func updateBody(_ state: inout RunState, _ dt: Double) {
+        if let progress = state.jumpProgress {
+            let next = progress + dt / RunTuning.jumpSeconds
+            if next >= 1 {
+                state.jumpProgress = nil
+                if state.bufferedJump != nil {
+                    state.bufferedJump = nil
+                    state.jumpProgress = 0
+                }
+            } else {
+                state.jumpProgress = next
+            }
+        }
+        if let buffered = state.bufferedJump {
+            state.bufferedJump = buffered - dt > 0 ? buffered - dt : nil
+        }
+        if let remaining = state.autoDuckRemaining {
+            state.autoDuckRemaining = remaining - dt > 0 ? remaining - dt : nil
+        }
+        state.isDucking = (state.wantsDuck || state.autoDuckRemaining != nil) && state.jumpProgress == nil
     }
 
-    /// Settles every encounter the dog has passed without a tap, skips the ones
-    /// a cheetah carries it over, and pauses at the next one when asked to.
+    // MARK: Encounters
+
+    /// Settles what the dog is touching, lets it past what it has cleared, and
+    /// pauses in front of the next obstacle when asked to ("Wait for me").
     private static func settleEncounters(_ state: inout RunState) {
-        let window = windows(state)
         while state.nextEncounter < state.level.encounters.count {
             let encounter = state.level.encounters[state.nextEncounter]
-            let arrival = state.timeToArrival(of: encounter)
             if state.isRidingCheetah, encounter.kind != .cheetah {
                 // Carried over; nothing happens.
-                if arrival <= 0 { state.nextEncounter += 1; continue }
+                if state.distance > encounter.position { state.nextEncounter += 1; continue }
                 return
             }
-            if state.assist == .waitForMe {
-                if arrival <= window.perfect { state.isWaitingForTap = true }
+            let reach = RunTuning.reach(of: encounter.kind, assist: state.assist)
+            if state.assist == .waitForMe, encounter.move != nil, state.answeredWait != state.nextEncounter,
+               state.timeToArrival(of: encounter) <= RunTuning.waitLead,
+               state.distance < encounter.position - reach {
+                state.isWaitingForTap = true
                 return
             }
-            if arrival < -window.good {
-                settle(&state, encounter, grade: .miss)
+            if state.distance < encounter.position - reach { return }
+            if state.distance > encounter.position + reach {
+                // Past it without touching it.
+                settlePassed(&state, encounter)
                 continue
             }
+            // Touching it now.
+            if touch(&state, encounter) { continue }
             return
         }
     }
 
-    // MARK: Taps
+    /// Checks the dog against what it is touching. Returns true if it is settled.
+    private static func touch(_ state: inout RunState, _ encounter: Encounter) -> Bool {
+        let airborne = state.isAirborne
+        switch encounter.kind {
+        case .snail, .turtle:
+            guard !airborne else { return false }
+            settle(&state, encounter, result: .hit)
+        case .sloth:
+            guard airborne || !state.isDucking else { return false }
+            settle(&state, encounter, result: .hit)
+        case .food:
+            guard airborne == encounter.isElevated else { return false }
+            settle(&state, encounter, result: .collected)
+        case .treadmill, .cheetah:
+            guard !airborne else { return false }
+            settle(&state, encounter, result: .collected)
+        }
+        return true
+    }
 
+    private static func settlePassed(_ state: inout RunState, _ encounter: Encounter) {
+        if encounter.kind.isSlowDown {
+            settle(&state, encounter, result: .dodged)
+        } else {
+            // A speed-up the dog ran past: nothing happens.
+            state.nextEncounter += 1
+        }
+    }
+
+    private static func settle(_ state: inout RunState, _ encounter: Encounter, result: EncounterResult) {
+        if result == .collected { state.collected.insert(state.nextEncounter) }
+        state.nextEncounter += 1
+        state.outcomeCount += 1
+        state.lastOutcome = RunState.Outcome(sequence: state.outcomeCount, kind: encounter.kind, result: result)
+        guard let effect = effect(of: encounter.kind, result: result) else { return }
+        if encounter.kind == .cheetah {
+            state.rideRemaining = effect.remaining
+        }
+        state.effects.append(effect)
+    }
+
+    /// The boost or slow-down a result gives. The numbers are the "Game design" page's.
+    static func effect(of kind: EncounterKind, result: EncounterResult) -> RunState.Effect? {
+        func make(_ delta: Double, _ seconds: Double) -> RunState.Effect { .init(delta: delta, remaining: seconds) }
+        switch (kind, result) {
+        case (_, .dodged): return nil
+        case (.snail, .hit): return make(-0.20, 2)
+        case (.turtle, .hit): return make(-0.30, 3)
+        case (.sloth, .hit): return make(-0.45, 4)
+        case (.food, .collected): return make(0.30, 3)
+        case (.treadmill, .collected): return make(0.40, 6)
+        case (.cheetah, .collected): return make(1.0, 5)
+        default: return nil
+        }
+    }
+
+    // MARK: Input
+
+    /// The player taps: the launch on GO, then jumps.
     static func tap(_ state: RunState) -> RunState {
         var state = state
         switch state.phase {
@@ -105,62 +184,45 @@ enum RunEngine {
         case .countdown, .running:
             if state.launch == nil, state.clock >= RunTuning.launchEarliest {
                 settleLaunch(&state, tappedAt: state.clock)
-                state.sinceTap = 0
                 return state
             }
             guard state.phase == .running else { return state }
-            tapEncounter(&state)
+            if state.isWaitingForTap {
+                answerWait(&state)
+            } else if state.jumpProgress == nil {
+                state.jumpProgress = 0
+                state.isDucking = false
+            } else if state.jumpProgress.map({ $0 > 0.5 }) == true {
+                // Close to landing: jump again as soon as the dog lands.
+                state.bufferedJump = RunTuning.jumpBuffer
+            }
         }
         return state
     }
 
-    private static func tapEncounter(_ state: inout RunState) {
-        state.sinceTap = 0
-        guard state.nextEncounter < state.level.encounters.count, !state.isRidingCheetah else { return }
-        let encounter = state.level.encounters[state.nextEncounter]
-        if state.isWaitingForTap {
+    /// The player starts or stops holding to duck.
+    static func setDucking(_ state: RunState, _ isDucking: Bool) -> RunState {
+        var state = state
+        guard state.phase != .finished else { return state }
+        state.wantsDuck = isDucking
+        state.isDucking = isDucking && state.jumpProgress == nil && state.phase == .running
+        if isDucking, state.isWaitingForTap { answerWait(&state) }
+        return state
+    }
+
+    /// "Wait for me": the dog does the move the obstacle needs, then runs on.
+    private static func answerWait(_ state: inout RunState) {
+        guard state.nextEncounter < state.level.encounters.count else {
             state.isWaitingForTap = false
-            settle(&state, encounter, grade: .perfect)
             return
         }
-        let arrival = state.timeToArrival(of: encounter)
-        guard arrival <= RunTuning.ringLead else { return }
-        let window = windows(state)
-        let offset = abs(arrival)
-        let grade: TapGrade = offset <= window.perfect ? .perfect : offset <= window.good ? .good : .miss
-        settle(&state, encounter, grade: grade)
-    }
-
-    private static func settle(_ state: inout RunState, _ encounter: Encounter, grade: TapGrade) {
-        state.nextEncounter += 1
-        state.outcomeCount += 1
-        state.lastOutcome = RunState.Outcome(sequence: state.outcomeCount, kind: encounter.kind, grade: grade)
-        guard let effect = effect(of: encounter.kind, grade: grade) else { return }
-        if encounter.kind == .cheetah {
-            state.rideRemaining = effect.remaining
-        }
-        state.effects.append(effect)
-    }
-
-    /// The boost or slow-down a grade gives. The numbers are the "Game design" page's.
-    static func effect(of kind: EncounterKind, grade: TapGrade) -> RunState.Effect? {
-        func make(_ delta: Double, _ seconds: Double) -> RunState.Effect { .init(delta: delta, remaining: seconds) }
-        switch (kind, grade) {
-        case (.snail, .perfect), (.turtle, .perfect), (.sloth, .perfect): return nil
-        case (.snail, .good): return make(-0.10, 1)
-        case (.snail, .miss): return make(-0.20, 2)
-        case (.turtle, .good): return make(-0.15, 1.5)
-        case (.turtle, .miss): return make(-0.30, 3)
-        case (.sloth, .good): return make(-0.22, 2)
-        case (.sloth, .miss): return make(-0.45, 4)
-        case (.food, .perfect): return make(0.30, 3)
-        case (.food, .good): return make(0.20, 2)
-        case (.food, .miss): return make(0.10, 2)
-        case (.treadmill, .perfect): return make(0.40, 6)
-        case (.treadmill, .good): return make(0.40, 4)
-        case (.treadmill, .miss): return make(0.20, 2)
-        case (.cheetah, .perfect), (.cheetah, .good): return make(1.0, 5)
-        case (.cheetah, .miss): return nil
+        let encounter = state.level.encounters[state.nextEncounter]
+        state.isWaitingForTap = false
+        state.answeredWait = state.nextEncounter
+        switch encounter.move {
+        case .jump?: state.jumpProgress = 0
+        case .duck?: state.autoDuckRemaining = RunTuning.autoDuckSeconds
+        case nil: break
         }
     }
 

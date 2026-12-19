@@ -32,7 +32,8 @@ final class CompositionRoot {
     lazy var runUIAssembler = RunUIAssembler(
         startRun: runComponentAssembler.startRun,
         advanceRun: runComponentAssembler.advanceRun,
-        tapInRun: runComponentAssembler.tapInRun
+        tapInRun: runComponentAssembler.tapInRun,
+        duckInRun: runComponentAssembler.duckInRun
     )
 
     lazy var resultsUIAssembler = ResultsUIAssembler(

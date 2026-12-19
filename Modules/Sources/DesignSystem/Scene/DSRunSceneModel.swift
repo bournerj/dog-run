@@ -12,11 +12,14 @@ public struct DSRunSceneModel: Equatable, Sendable {
         /// Settled: eaten, hopped or passed. Eaten food and a cheetah that was
         /// boarded disappear.
         public var isGone: Bool
+        /// Floats in the air, for food the dog has to jump to reach.
+        public let isElevated: Bool
 
-        public init(kind: ObstacleKind, position: Double, isGone: Bool = false) {
+        public init(kind: ObstacleKind, position: Double, isGone: Bool = false, isElevated: Bool = false) {
             self.kind = kind
             self.position = position
             self.isGone = isGone
+            self.isElevated = isElevated
         }
     }
 
@@ -29,8 +32,10 @@ public struct DSRunSceneModel: Equatable, Sendable {
     public var obstacles: [Obstacle]
     /// Where the finish line is, in metres from the start, if it is in view.
     public var finishPosition: Double?
-    /// 0...1 through a hop, or nil when the dog is on the ground.
-    public var hop: Double?
+    /// How high the dog is, 0 on the ground to 1 at the top of a jump.
+    public var height: Double
+    /// The dog is crouching.
+    public var isDucking: Bool
     public var isRidingCheetah: Bool
     /// The start treadmill under the dog.
     public var showsStartTreadmill: Bool
@@ -44,7 +49,8 @@ public struct DSRunSceneModel: Equatable, Sendable {
         pace: Double = 0,
         obstacles: [Obstacle] = [],
         finishPosition: Double? = nil,
-        hop: Double? = nil,
+        height: Double = 0,
+        isDucking: Bool = false,
         isRidingCheetah: Bool = false,
         showsStartTreadmill: Bool = true,
         cameraAngle: Double = 0
@@ -54,7 +60,8 @@ public struct DSRunSceneModel: Equatable, Sendable {
         self.pace = pace
         self.obstacles = obstacles
         self.finishPosition = finishPosition
-        self.hop = hop
+        self.height = height
+        self.isDucking = isDucking
         self.isRidingCheetah = isRidingCheetah
         self.showsStartTreadmill = showsStartTreadmill
         self.cameraAngle = cameraAngle

@@ -7,11 +7,13 @@ public struct RunUIAssembler {
     private let startRun: any StartRun
     private let advanceRun: any AdvanceRun
     private let tapInRun: any TapInRun
+    private let duckInRun: any DuckInRun
 
-    public init(startRun: any StartRun, advanceRun: any AdvanceRun, tapInRun: any TapInRun) {
+    public init(startRun: any StartRun, advanceRun: any AdvanceRun, tapInRun: any TapInRun, duckInRun: any DuckInRun) {
         self.startRun = startRun
         self.advanceRun = advanceRun
         self.tapInRun = tapInRun
+        self.duckInRun = duckInRun
     }
 
     public func makeRunScreen(
@@ -26,6 +28,7 @@ public struct RunUIAssembler {
             startRun: startRun,
             advanceRun: advanceRun,
             tapInRun: tapInRun,
+            duckInRun: duckInRun,
             onFinished: onFinished,
             onQuit: onQuit
         ))

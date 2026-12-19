@@ -46,9 +46,23 @@ public struct Encounter: Sendable, Equatable {
     public let kind: EncounterKind
     /// Where it is on the course, in metres from the start.
     public let position: Distance
+    /// Food can float in the air; the dog must jump to get it. Everything else
+    /// sits on the ground, except the sloth, which hangs overhead.
+    public let isElevated: Bool
 
-    public init(kind: EncounterKind, position: Distance) {
+    public init(kind: EncounterKind, position: Distance, isElevated: Bool = false) {
         self.kind = kind
         self.position = position
+        self.isElevated = isElevated && kind == .food
+    }
+
+    /// The move that gets the dog past or onto this, if it needs one.
+    public var move: Move? {
+        switch kind {
+        case .snail, .turtle: .jump
+        case .sloth: .duck
+        case .food: isElevated ? .jump : nil
+        case .treadmill, .cheetah: nil
+        }
     }
 }

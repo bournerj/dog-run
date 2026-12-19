@@ -37,38 +37,38 @@
         }
       }
     },
-    "run.outcome.good": {
-      "comment": "Brief feedback shown and spoken after a tap that was a little off.",
+    "run.outcome.collected": {
+      "comment": "Brief praise shown and spoken when the dog ran into a speed-up.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Good"
+            "value": "Boost!"
           }
         }
       }
     },
-    "run.outcome.miss": {
-      "comment": "Brief feedback shown and spoken after a tap that was too early or too late, or no tap.",
+    "run.outcome.dodged": {
+      "comment": "Brief praise shown and spoken when the dog got past a slow-down without touching it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Missed"
+            "value": "Dodged!"
           }
         }
       }
     },
-    "run.outcome.perfect": {
-      "comment": "Brief praise shown and spoken after a perfectly timed tap.",
+    "run.outcome.hit": {
+      "comment": "Brief feedback shown and spoken when the dog ran into a slow-down.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Perfect!"
+            "value": "Bonk!"
           }
         }
       }
@@ -134,7 +134,7 @@
       }
     },
     "run.play_area": {
-      "comment": "Spoken by VoiceOver for the whole Run screen, which the player taps in time with the ring.",
+      "comment": "Spoken by VoiceOver for the whole Run screen, which the player taps to jump.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -146,37 +146,49 @@
       }
     },
     "run.play_area_hint": {
-      "comment": "Spoken by VoiceOver after Play area. Explains that a double-tap counts as the player's tap.",
+      "comment": "Spoken by VoiceOver after Play area. Explains that a double-tap makes the dog jump.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Double-tap to tap in time"
+            "value": "Double-tap to jump"
           }
         }
       }
     },
     "run.prompt.cheetah": {
-      "comment": "Hint at the bottom of the Run screen when a cheetah is coming. Tapping makes the dog hop on its back for a long rest.",
+      "comment": "Hint at the bottom of the Run screen when a cheetah is coming. Running into it puts the dog on its back for a long rest.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cheetah ahead. Tap to hop on!"
+            "value": "Cheetah ahead. Run into it!"
           }
         }
       }
     },
     "run.prompt.food": {
-      "comment": "Hint at the bottom of the Run screen when food is coming. Tapping makes the dog eat it for a speed boost.",
+      "comment": "Hint at the bottom of the Run screen when food on the ground is coming. Running into it gives a speed boost.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Treat ahead. Tap to grab!"
+            "value": "Treat ahead. Run through it!"
+          }
+        }
+      }
+    },
+    "run.prompt.food_air": {
+      "comment": "Hint at the bottom of the Run screen when food floating in the air is coming. Jumping makes the dog catch it for a speed boost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treat ahead. Jump to grab it!"
           }
         }
       }
@@ -206,37 +218,37 @@
       }
     },
     "run.prompt.sloth": {
-      "comment": "Hint at the bottom of the Run screen when a hanging sloth is coming. Tapping makes the dog duck under it.",
+      "comment": "Hint at the bottom of the Run screen when a hanging sloth is coming. Holding the screen makes the dog duck under it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sloth ahead. Tap to duck!"
+            "value": "Sloth ahead. Hold to duck!"
           }
         }
       }
     },
     "run.prompt.snail": {
-      "comment": "Hint at the bottom of the Run screen when a snail is coming. Tapping makes the dog hop over it.",
+      "comment": "Hint at the bottom of the Run screen when a snail is coming. Tapping makes the dog jump over it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Snail ahead. Tap to hop!"
+            "value": "Snail ahead. Tap to jump!"
           }
         }
       }
     },
     "run.prompt.treadmill": {
-      "comment": "Hint at the bottom of the Run screen when a treadmill is coming. Tapping makes the dog step on it for a speed boost.",
+      "comment": "Hint at the bottom of the Run screen when a treadmill is coming. Running onto it gives a speed boost.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Treadmill ahead. Tap to step on!"
+            "value": "Treadmill ahead. Run onto it!"
           }
         }
       }
@@ -253,14 +265,26 @@
         }
       }
     },
-    "run.prompt.waiting": {
-      "comment": "Hint shown when the run is paused at an obstacle until the player taps. Used by the Wait for me setting.",
+    "run.prompt.waiting_duck": {
+      "comment": "Hint shown when the run is paused in front of a hanging obstacle until the player taps. Used by the Wait for me setting.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to continue"
+            "value": "Tap to duck"
+          }
+        }
+      }
+    },
+    "run.prompt.waiting_jump": {
+      "comment": "Hint shown when the run is paused in front of a low obstacle until the player taps. Used by the Wait for me setting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to jump"
           }
         }
       }
