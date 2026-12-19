@@ -1,0 +1,7 @@
+// Copy this file to Config/Local.xcconfig and fill in your own values.
+// Local.xcconfig is git-ignored, so your Team ID never gets committed.
+//
+// Find your Team ID in Xcode: Settings > Accounts > select your Apple ID >
+// the ID shown beside your "Personal Team" (a 10-character code).
+DEVELOPMENT_TEAM = YOURTEAMID
+BUNDLE_ID_PREFIX = com.yourname

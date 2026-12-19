@@ -1,0 +1,126 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "results.accessibility": {
+      "comment": "Spoken by VoiceOver when the results screen opens. %1$@ is the finish time, for example 56.8 seconds. %2$lld is the stars earned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %lld of 3 stars"
+          }
+        }
+      }
+    },
+    "results.courses": {
+      "comment": "Button on the results screen that goes back to the list of courses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courses"
+          }
+        }
+      }
+    },
+    "results.first_finish": {
+      "comment": "Badge when the player finished this course for the first time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First finish!"
+          }
+        }
+      }
+    },
+    "results.gold_detail": {
+      "comment": "Line under the time when all 3 stars were earned.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gold time beaten · 3 stars"
+          }
+        }
+      }
+    },
+    "results.new_best": {
+      "comment": "Badge when this run beat the player's best time. %@ is how much faster, for example 1.6s, with a short s and no space.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New best · %@ faster"
+          }
+        }
+      }
+    },
+    "results.next": {
+      "comment": "Main button on the results screen. Starts the next course.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next course"
+          }
+        }
+      }
+    },
+    "results.retry": {
+      "comment": "Button on the results screen that runs the same course again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
+          }
+        }
+      }
+    },
+    "results.stars_detail": {
+      "comment": "Line under the time. %1$lld is the stars earned, 1 or 2. %2$@ is the time to beat for 3 stars, for example 0:52.0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld stars · 3 stars at %@"
+          }
+        }
+      }
+    },
+    "results.stars_detail_one": {
+      "comment": "Line under the time when 1 star was earned. %@ is the time to beat for 2 stars, for example 1:00.0.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 star · 2 stars at %@"
+          }
+        }
+      }
+    },
+    "results.title": {
+      "comment": "Headline of the screen shown when the dog crosses the finish line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You made it!"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,175 @@
+import RunComponent
+import Synchronization
+import Testing
+@testable import RunUI
+
+@Suite struct RealRunViewModelTests {
+    private let components = RunComponentAssembler()
+
+    private func makeSUT(
+        assist: TimingAssist = .standard,
+        tapSpy: TapSpy = TapSpy(),
+        onFinished: @escaping (RunState) -> Void = { _ in },
+        onQuit: @escaping () -> Void = {}
+    ) -> RealRunViewModel {
+        RealRunViewModel(
+            level: components.getLevels()[0],
+            assist: assist,
+            startRun: components.startRun,
+            advanceRun: components.advanceRun,
+            tapInRun: SpyTapInRun(wrapped: components.tapInRun, spy: tapSpy),
+            onFinished: onFinished,
+            onQuit: onQuit
+        )
+    }
+
+    @Test func startsCountingDown() {
+        let sut = makeSUT()
+
+        #expect(sut.state.run.countdownNumber == 3)
+        #expect(!sut.state.isPaused)
+    }
+
+    @Test func advancingMovesTheRunOn() {
+        let sut = makeSUT()
+
+        sut.advance(by: 0.05)
+        sut.advance(by: 0.05)
+
+        #expect(sut.state.run.clock > -3)
+    }
+
+    @Test func aLongGapDoesNotJumpTheRun() {
+        let sut = makeSUT()
+
+        sut.advance(by: 30)
+
+        #expect(sut.state.run.clock <= -2.89)
+    }
+
+    @Test func tapGoesToTheRun() {
+        let spy = TapSpy()
+        let sut = makeSUT(tapSpy: spy)
+
+        sut.tap()
+
+        #expect(spy.count == 1)
+    }
+
+    @Test func pausingStopsTheClockAndIgnoresTaps() {
+        let spy = TapSpy()
+        let sut = makeSUT(tapSpy: spy)
+        sut.advance(by: 0.1)
+        let before = sut.state.run.clock
+
+        sut.pause()
+        sut.advance(by: 0.1)
+        sut.tap()
+
+        #expect(sut.state.isPaused)
+        #expect(sut.state.run.clock == before)
+        #expect(spy.count == 0)
+    }
+
+    @Test func resumingCarriesOn() {
+        let sut = makeSUT()
+        sut.pause()
+        sut.resume()
+        sut.advance(by: 0.1)
+
+        #expect(!sut.state.isPaused)
+        #expect(sut.state.run.clock > -3)
+    }
+
+    @Test func restartingStartsTheCountdownAgain() {
+        let sut = makeSUT()
+        for _ in 0..<60 { sut.advance(by: 0.1) }
+        sut.pause()
+
+        sut.restart()
+
+        #expect(sut.state.run.countdownNumber == 3)
+        #expect(!sut.state.isPaused)
+        #expect(sut.state.run.distance == 0)
+    }
+
+    @Test func quittingTellsTheCaller() {
+        let quits = Counter()
+        let sut = makeSUT(onQuit: { quits.increment() })
+
+        sut.quit()
+
+        #expect(quits.value == 1)
+    }
+
+    @Test func finishingReportsOnceAfterAShortPause() {
+        let finished = Counter()
+        let sut = makeSUT(onFinished: { _ in finished.increment() })
+
+        // Nobody taps; the dog still gets to the line.
+        for _ in 0..<2_000 { sut.advance(by: 0.1) }
+
+        #expect(sut.state.run.phase == .finished)
+        #expect(finished.value == 1)
+    }
+
+    @Test func aTapMakesTheDogHop() {
+        let sut = makeSUT()
+        for _ in 0..<31 { sut.advance(by: 0.1) }
+
+        sut.tap()
+        sut.advance(by: 0.05)
+
+        #expect(sut.state.scene.hop != nil)
+    }
+
+    @Test func theScenePlacesEveryEncounterOfTheCourse() {
+        let sut = makeSUT()
+
+        #expect(sut.state.scene.obstacles.count == components.getLevels()[0].encounters.count)
+        #expect(sut.state.scene.finishPosition == components.getLevels()[0].length)
+    }
+
+    @Test func waitForMeShowsATapPromptAtTheObstacle() {
+        let sut = makeSUT(assist: .waitForMe)
+
+        for _ in 0..<600 { sut.advance(by: 0.1) }
+
+        #expect(sut.state.run.isWaitingForTap)
+        #expect(sut.state.prompt == .waiting)
+    }
+
+    @Test func aTapResultShowsForAMoment() {
+        let sut = makeSUT(assist: .waitForMe)
+        for _ in 0..<600 { sut.advance(by: 0.1) }
+
+        sut.tap()
+
+        #expect(sut.state.outcome?.grade == .perfect)
+        for _ in 0..<12 { sut.advance(by: 0.1) }
+        #expect(sut.state.outcome == nil)
+    }
+}
+
+private nonisolated final class Counter: Sendable {
+    private let count = Mutex(0)
+    var value: Int { count.withLock { $0 } }
+    func increment() { count.withLock { $0 += 1 } }
+}
+
+private nonisolated final class TapSpy: Sendable {
+    private let taps = Mutex(0)
+    var count: Int { taps.withLock { $0 } }
+    func record() { taps.withLock { $0 += 1 } }
+}
+
+/// Passes taps to the real rules and counts them.
+private nonisolated struct SpyTapInRun: TapInRun {
+    let wrapped: any TapInRun
+    let spy: TapSpy
+
+    func callAsFunction(_ state: RunState) -> RunState {
+        spy.record()
+        return wrapped(state)
+    }
+}

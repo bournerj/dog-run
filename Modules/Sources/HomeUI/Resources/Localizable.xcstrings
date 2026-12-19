@@ -1,0 +1,114 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "courses.detail.best": {
+      "comment": "Under a course name once finished. %1$@ is the best time, for example 0:42.1. %2$lld is the stars earned, 1 to 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best %@ · %lld of 3 stars"
+          }
+        }
+      }
+    },
+    "courses.detail.locked": {
+      "comment": "Under the name of a course that is not open yet. %lld is the total number of stars the player needs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked · earn %lld stars to open"
+          }
+        }
+      }
+    },
+    "courses.detail.not_finished": {
+      "comment": "Under a course name when the player has not finished it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not finished yet"
+          }
+        }
+      }
+    },
+    "courses.start": {
+      "comment": "Main button at the bottom of the course list. %@ is the name of the chosen course, for example Puddle Park.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start %@"
+          }
+        }
+      }
+    },
+    "courses.state.selected": {
+      "comment": "Spoken by VoiceOver as the value of the course that is chosen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        }
+      }
+    },
+    "courses.title": {
+      "comment": "Title of the screen that lists the courses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courses"
+          }
+        }
+      }
+    },
+    "home.play": {
+      "comment": "Main button on Home. Opens the list of courses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "home.subtitle": {
+      "comment": "Line under the game's name on Home. Biscuit is the dog's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Biscuit to the finish line"
+          }
+        }
+      }
+    },
+    "home.title": {
+      "comment": "The game's name, large, at the top of the Home screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dog Run"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

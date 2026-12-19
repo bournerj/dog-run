@@ -1,0 +1,162 @@
+import DesignSystem
+import RunComponent
+import SwiftUI
+
+struct RunScreen: View {
+    @State var viewModel: any RunViewModel
+
+    var body: some View {
+        let state = viewModel.state
+        ZStack {
+            DSRunScene(state.scene).ignoresSafeArea()
+            tapLayer
+            VStack(spacing: DSSpacing.m) {
+                DSRunHUD(
+                    speed: state.run.speed,
+                    time: state.run.elapsed,
+                    progress: state.run.progress,
+                    onPause: viewModel.pause
+                )
+                accessibleTapTarget
+                Spacer()
+                if let ring = state.run.ring, state.run.phase == .running {
+                    DSTimingRing(progress: ring.progress, isSlowDown: ring.kind.isSlowDown)
+                }
+                Spacer()
+                Spacer()
+                promptView(state)
+                    .padding(.bottom, DSSpacing.l)
+            }
+            .allowsHitTesting(!state.isPaused)
+            overlay(state)
+            if state.isPaused { pauseCard(state) }
+        }
+        .task { await frameLoop() }
+        .sensoryFeedback(trigger: state.outcome?.sequence) { _, _ in
+            switch state.outcome?.grade {
+            case .perfect: .success
+            case .good: .impact
+            case .miss: .warning
+            case nil: nil
+            }
+        }
+        .onChange(of: state.outcome) { _, outcome in
+            if let outcome { announce(RunStrings.outcome(outcome.grade)) }
+        }
+        .onChange(of: state.prompt) { _, prompt in
+            if let prompt { announce(spoken(prompt)) }
+        }
+        .onChange(of: state.run.countdownNumber) { _, number in
+            if let number { AccessibilityNotification.Announcement("\(number)").post() }
+        }
+    }
+
+    // MARK: Pieces
+
+    /// For everyone who can see: the whole screen is one big tap target.
+    private var tapLayer: some View {
+        Rectangle()
+            .fill(.clear)
+            .contentShape(Rectangle())
+            .ignoresSafeArea()
+            .onTapGesture { viewModel.tap() }
+            .accessibilityHidden(true)
+    }
+
+    /// For VoiceOver and Switch Control: the same tap as one button, under the
+    /// top bar so it doesn't cover the pause button.
+    private var accessibleTapTarget: some View {
+        Rectangle()
+            .fill(.clear)
+            .allowsHitTesting(false)
+            .accessibilityElement()
+            .accessibilityLabel(Text(RunStrings.playArea))
+            .accessibilityHint(Text(RunStrings.playAreaHint))
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { viewModel.tap() }
+    }
+
+    @ViewBuilder
+    private func overlay(_ state: RunScreenState) -> some View {
+        if let number = state.run.countdownNumber {
+            DSCountdown(number: number, spoken: RunStrings.countdownHint).allowsHitTesting(false)
+        } else if state.run.isLaunchWindowOpen {
+            DSCountdown(text: RunStrings.go, hint: RunStrings.launchHint).allowsHitTesting(false)
+        } else if let outcome = state.outcome {
+            VStack {
+                Spacer()
+                DSOutcomeBadge(RunStrings.outcome(outcome.grade), tone: tone(outcome.grade))
+                    .transition(.scale.combined(with: .opacity))
+                Spacer()
+                Spacer()
+                Spacer()
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+        }
+    }
+
+    @ViewBuilder
+    private func promptView(_ state: RunScreenState) -> some View {
+        switch state.prompt {
+        case .ahead(let kind):
+            DSPromptPill(kind.isSlowDown ? .slow : .boost, text: RunStrings.prompt(for: kind))
+        case .riding(let seconds):
+            DSPromptPill(.boost, text: RunStrings.riding(seconds), spoken: RunStrings.ridingAccessibility(seconds))
+        case .waiting:
+            DSPromptPill(.boost, text: RunStrings.waiting)
+        case nil:
+            EmptyView()
+        }
+    }
+
+    private func pauseCard(_ state: RunScreenState) -> some View {
+        DSModalCard(
+            title: RunStrings.pauseTitle,
+            detail: RunStrings.pauseDetail(
+                String(localized: DSCourseName.name(for: state.courseNumber)),
+                DSTimeFormat.clock(state.run.elapsed),
+                Int(state.run.progress * 100)
+            )
+        ) {
+            DSPrimaryButton(RunStrings.resume, action: viewModel.resume)
+            DSSecondaryButton(RunStrings.restart, action: viewModel.restart)
+            DSSecondaryButton(RunStrings.quit, action: viewModel.quit)
+        }
+    }
+
+    // MARK: Helpers
+
+    private func tone(_ grade: TapGrade) -> DSOutcomeBadge.Tone {
+        switch grade {
+        case .perfect: .perfect
+        case .good: .good
+        case .miss: .miss
+        }
+    }
+
+    private func spoken(_ prompt: RunScreenState.Prompt) -> LocalizedStringResource {
+        switch prompt {
+        case .ahead(let kind): RunStrings.prompt(for: kind)
+        case .riding(let seconds): RunStrings.ridingAccessibility(seconds)
+        case .waiting: RunStrings.waiting
+        }
+    }
+
+    private func announce(_ text: LocalizedStringResource) {
+        AccessibilityNotification.Announcement(String(localized: text)).post()
+    }
+
+    /// Drives the run at the screen's pace, until the screen goes away.
+    private func frameLoop() async {
+        let clock = ContinuousClock()
+        var last = clock.now
+        while !Task.isCancelled {
+            try? await Task.sleep(for: .milliseconds(8))
+            let now = clock.now
+            let seconds = (now - last) / .seconds(1)
+            last = now
+            viewModel.advance(by: seconds)
+        }
+    }
+}

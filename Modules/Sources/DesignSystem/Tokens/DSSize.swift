@@ -1,0 +1,24 @@
+import CoreGraphics
+
+/// Fixed sizes. Each is the size at the default text setting; components
+/// scale them with `@ScaledMetric` so they grow with the user's text size.
+public enum DSSize {
+    public static let button: CGFloat = 54
+    public static let iconButton: CGFloat = 44
+    public static let row: CGFloat = 52
+    /// The round number or lock beside a course.
+    public static let courseBadge: CGFloat = 40
+    public static let progress: CGFloat = 12
+    public static let courseProgress: CGFloat = 6
+    public static let star: CGFloat = 22
+    public static let resultStar: CGFloat = 48
+    public static let icon: CGFloat = 24
+    /// The ring that closes around an encounter.
+    public static let ring: CGFloat = 150
+    public static let ringStroke: CGFloat = 4
+    /// The widest a card may be, so it stays a card on iPad.
+    public static let cardMaxWidth: CGFloat = 480
+    /// The widest content may be on iPad.
+    public static let contentMaxWidth: CGFloat = 560
+    public static let hairline: CGFloat = 1
+}

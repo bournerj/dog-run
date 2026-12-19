@@ -1,0 +1,270 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "run.countdown.go": {
+      "comment": "Huge word shown when the run starts, after 3, 2, 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GO!"
+          }
+        }
+      }
+    },
+    "run.countdown.hint": {
+      "comment": "Spoken by VoiceOver during the 3, 2, 1 before a run starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get ready. Tap on GO for a launch boost."
+          }
+        }
+      }
+    },
+    "run.countdown.launch_hint": {
+      "comment": "Hint under GO!. Tapping right now gives the dog a launch boost of 50% more speed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap now for +50% launch boost"
+          }
+        }
+      }
+    },
+    "run.outcome.good": {
+      "comment": "Brief feedback shown and spoken after a tap that was a little off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good"
+          }
+        }
+      }
+    },
+    "run.outcome.miss": {
+      "comment": "Brief feedback shown and spoken after a tap that was too early or too late, or no tap.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missed"
+          }
+        }
+      }
+    },
+    "run.outcome.perfect": {
+      "comment": "Brief praise shown and spoken after a perfectly timed tap.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfect!"
+          }
+        }
+      }
+    },
+    "run.pause.detail": {
+      "comment": "Line under Paused. %1$@ is the course name, %2$@ the time so far, for example 0:12.4, %3$lld how much of the course is done.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · %lld%% of the course"
+          }
+        }
+      }
+    },
+    "run.pause.quit": {
+      "comment": "Button on the pause card that leaves the run and goes to Home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit to home"
+          }
+        }
+      }
+    },
+    "run.pause.restart": {
+      "comment": "Button on the pause card that starts the course again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart"
+          }
+        }
+      }
+    },
+    "run.pause.resume": {
+      "comment": "Button on the pause card that carries on with the run.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume"
+          }
+        }
+      }
+    },
+    "run.pause.title": {
+      "comment": "Headline of the card shown when the run is paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        }
+      }
+    },
+    "run.play_area": {
+      "comment": "Spoken by VoiceOver for the whole Run screen, which the player taps in time with the ring.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play area"
+          }
+        }
+      }
+    },
+    "run.play_area_hint": {
+      "comment": "Spoken by VoiceOver after Play area. Explains that a double-tap counts as the player's tap.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double-tap to tap in time"
+          }
+        }
+      }
+    },
+    "run.prompt.cheetah": {
+      "comment": "Hint at the bottom of the Run screen when a cheetah is coming. Tapping makes the dog hop on its back for a long rest.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah ahead. Tap to hop on!"
+          }
+        }
+      }
+    },
+    "run.prompt.food": {
+      "comment": "Hint at the bottom of the Run screen when food is coming. Tapping makes the dog eat it for a speed boost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treat ahead. Tap to grab!"
+          }
+        }
+      }
+    },
+    "run.prompt.riding": {
+      "comment": "Hint at the bottom of the Run screen while the dog rides a cheetah. %lld is the seconds left, with a short s for seconds right after it and no space.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah ride · rest, %llds left"
+          }
+        }
+      }
+    },
+    "run.prompt.riding_accessibility": {
+      "comment": "Spoken by VoiceOver while the dog rides a cheetah. %lld is the seconds left.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah ride. Resting, %lld seconds left"
+          }
+        }
+      }
+    },
+    "run.prompt.sloth": {
+      "comment": "Hint at the bottom of the Run screen when a hanging sloth is coming. Tapping makes the dog duck under it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sloth ahead. Tap to duck!"
+          }
+        }
+      }
+    },
+    "run.prompt.snail": {
+      "comment": "Hint at the bottom of the Run screen when a snail is coming. Tapping makes the dog hop over it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snail ahead. Tap to hop!"
+          }
+        }
+      }
+    },
+    "run.prompt.treadmill": {
+      "comment": "Hint at the bottom of the Run screen when a treadmill is coming. Tapping makes the dog step on it for a speed boost.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treadmill ahead. Tap to step on!"
+          }
+        }
+      }
+    },
+    "run.prompt.turtle": {
+      "comment": "Hint at the bottom of the Run screen when a turtle is coming. Tapping makes the dog jump over it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turtle ahead. Tap to jump!"
+          }
+        }
+      }
+    },
+    "run.prompt.waiting": {
+      "comment": "Hint shown when the run is paused at an obstacle until the player taps. Used by the Wait for me setting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to continue"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
