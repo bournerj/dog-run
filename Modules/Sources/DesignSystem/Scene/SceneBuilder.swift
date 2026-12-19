@@ -47,7 +47,7 @@ enum SceneBuilder {
         let body = Entity()
         let cheetah: Entity
 
-        init(_ c: SceneColors) {
+        init(_ c: SceneColors, gear: DSDogOutfit.Gear = .none) {
             // Body: a long, slim barrel. The back and sides are fur; the belly is cream.
             body.addChild(sphere(0.34, c.fur, at: [0, 0.74, 0.12], scale: [0.78, 0.82, 1.7]))
             body.addChild(sphere(0.27, c.fur, at: [0, 0.76, -0.38], scale: [0.85, 0.95, 0.95]))
@@ -67,6 +67,20 @@ enum SceneBuilder {
             let collar = cylinder(0.07, 0.22, c.collar, at: [0, 0.92, -0.52])
             collar.orientation = simd_quatf(angle: 0.9, axis: [1, 0, 0])
             body.addChild(collar)
+            switch gear {
+            case .none:
+                break
+            case .shades:
+                // Two dark lenses over the eyes, joined by a bridge.
+                for side: Float in [-1, 1] {
+                    body.addChild(box([0.1, 0.07, 0.03], c.ink, at: [side * 0.12, 1.12, -0.9], corner: 0.02))
+                }
+                body.addChild(box([0.14, 0.015, 0.02], c.ink, at: [0, 1.135, -0.9], corner: 0.005))
+            case .cap:
+                // A rounded crown on top of the head with a short brim.
+                body.addChild(sphere(0.27, c.slow, at: [0, 1.13, -0.66], scale: [1, 0.72, 1]))
+                body.addChild(box([0.32, 0.02, 0.2], c.slow, at: [0, 1.1, -0.92], corner: 0.01))
+            }
             // Tail: a tapered flick, up and back from the rump, with a darker tip.
             tail.position = [0, 0.86, 0.66]
             for step in 0..<10 {

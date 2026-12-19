@@ -1,5 +1,6 @@
 import CacheTest
 import ProgressComponent
+import RewardsComponent
 import RunComponent
 import Synchronization
 import Testing
@@ -7,6 +8,7 @@ import Testing
 
 @Suite struct RealResultsViewModelTests {
     private let run = RunComponentAssembler()
+    private let rewards = RewardsComponentAssembler(cacheProvider: TestCacheProvider())
     private let progress = ProgressComponentAssembler(cacheProvider: TestCacheProvider())
 
     private var level: Level { run.getLevels()[0] }  // par 46 s, gold 40 s
@@ -23,10 +25,21 @@ import Testing
             getLevels: run.getLevels,
             getProgress: progress.getProgress,
             recordRunResult: progress.recordRunResult,
+            recordRunRewards: rewards.recordRunRewards,
             onNext: onNext,
             onRetry: onRetry,
             onCourses: onCourses
         )
+    }
+
+    @Test func theRunPaysBonesAndCountsTowardsAchievements() {
+        let sut = makeSUT(time: .seconds(44))
+
+        sut.load()
+
+        #expect(sut.state?.reward.runBones == 20)
+        #expect(sut.state?.reward.completed == [.firstFinish])
+        #expect(rewards.getShop().bones == 40)
     }
 
     @Test func nothingToShowUntilLoaded() {
@@ -105,6 +118,7 @@ import Testing
             getLevels: run.getLevels,
             getProgress: progress.getProgress,
             recordRunResult: progress.recordRunResult,
+            recordRunRewards: rewards.recordRunRewards,
             onNext: { _ in }, onRetry: {}, onCourses: {}
         )
         sut.load()

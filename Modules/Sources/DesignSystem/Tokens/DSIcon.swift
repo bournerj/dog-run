@@ -8,6 +8,9 @@ public enum DSIcon: String {
     case settings = "gearshape.fill"
     case check = "checkmark"
     case chevron = "chevron.right"
+    case achievements = "trophy.fill"
+    /// "Nothing", for the empty choice of a shop row.
+    case none = "nosign"
     /// The arrow that marks a speed-up when colour is not enough.
     case boostArrow = "arrow.up"
     /// The arrow that marks a slow-down when colour is not enough.

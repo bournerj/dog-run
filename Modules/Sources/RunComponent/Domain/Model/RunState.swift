@@ -84,6 +84,11 @@ public struct RunState: Sendable, Equatable {
         self.autoHop = autoHop
     }
 
+    /// What happened in the run that achievements count.
+    public var highlights: RunHighlights {
+        RunHighlights(hitGoExactly: launch == .perfect, cheetahRides: cheetahRides, hops: dodgedCount)
+    }
+
     /// How many encounters are done with, in course order.
     public var settledEncounters: Int { nextEncounter }
 
@@ -132,5 +137,18 @@ public struct RunState: Sendable, Equatable {
 
     func timeToArrival(of encounter: Encounter) -> Double {
         (encounter.position - distance) / (RunTuning.baseSpeed * max(speed, RunTuning.speedFloor))
+    }
+}
+
+/// The parts of a run that count towards achievements.
+public struct RunHighlights: Sendable, Equatable {
+    public let hitGoExactly: Bool
+    public let cheetahRides: Int
+    public let hops: Int
+
+    public init(hitGoExactly: Bool = false, cheetahRides: Int = 0, hops: Int = 0) {
+        self.hitGoExactly = hitGoExactly
+        self.cheetahRides = cheetahRides
+        self.hops = hops
     }
 }

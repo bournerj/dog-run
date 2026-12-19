@@ -1,5 +1,6 @@
 import Observation
 import ProgressComponent
+import RewardsComponent
 import RunComponent
 
 public struct ResultsState: Equatable {
@@ -22,6 +23,8 @@ public struct ResultsState: Equatable {
     public let detail: Detail
     /// The course after this one, if it is open now.
     public let next: Level?
+    /// What the run paid out in bones and achievements.
+    public let reward: RunReward
 }
 
 public protocol ResultsViewModel: AnyObject, Observable {

@@ -1,5 +1,6 @@
 import Observation
 import ProgressComponent
+import RewardsComponent
 import RunComponent
 
 @Observable
@@ -8,6 +9,8 @@ final class RealResultsViewModel: ResultsViewModel {
 
     @ObservationIgnored private let level: Level
     @ObservationIgnored private let time: Duration
+    @ObservationIgnored private let highlights: RunHighlights
+    @ObservationIgnored private let recordRunRewards: any RecordRunRewards
     @ObservationIgnored private let getLevels: any GetLevels
     @ObservationIgnored private let getProgress: any GetProgress
     @ObservationIgnored private let recordRunResult: any RecordRunResult
@@ -18,15 +21,19 @@ final class RealResultsViewModel: ResultsViewModel {
     init(
         level: Level,
         time: Duration,
+        highlights: RunHighlights = RunHighlights(),
         getLevels: any GetLevels,
         getProgress: any GetProgress,
         recordRunResult: any RecordRunResult,
+        recordRunRewards: any RecordRunRewards,
         onNext: @escaping (Level) -> Void,
         onRetry: @escaping () -> Void,
         onCourses: @escaping () -> Void
     ) {
         self.level = level
         self.time = time
+        self.highlights = highlights
+        self.recordRunRewards = recordRunRewards
         self.getLevels = getLevels
         self.getProgress = getProgress
         self.recordRunResult = recordRunResult
@@ -39,6 +46,12 @@ final class RealResultsViewModel: ResultsViewModel {
         guard state == nil else { return }
         let earned = level.stars(for: time)
         let record = recordRunResult(course: level.number, time: time, stars: earned)
+        let reward = recordRunRewards(RunSummary(
+            stars: earned,
+            hitGoExactly: highlights.hitGoExactly,
+            cheetahRides: highlights.cheetahRides,
+            hops: highlights.hops
+        ))
         let totalStars = getProgress().totalStars
         let next = getLevels().first { $0.number == level.number + 1 && $0.isUnlocked(totalStars: totalStars) }
 
@@ -51,7 +64,7 @@ final class RealResultsViewModel: ResultsViewModel {
         case 2: .twoStars(toBeat: level.goldTime)
         default: .oneStar(toBeat: level.parTime)
         }
-        state = ResultsState(time: time, stars: earned, badge: badge, detail: detail, next: next)
+        state = ResultsState(time: time, stars: earned, badge: badge, detail: detail, next: next, reward: reward)
     }
 
     func next() {

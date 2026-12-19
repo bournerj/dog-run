@@ -92,10 +92,10 @@ public struct DSToggleRow: View {
 /// label of a `NavigationLink`.
 public struct DSValueRow: View {
     private let title: LocalizedStringResource
-    private let value: LocalizedStringResource
+    private let value: LocalizedStringResource?
     @ScaledMetric(relativeTo: .body) private var height = DSSize.row
 
-    public init(_ title: LocalizedStringResource, value: LocalizedStringResource) {
+    public init(_ title: LocalizedStringResource, value: LocalizedStringResource? = nil) {
         self.title = title
         self.value = value
     }
@@ -104,7 +104,7 @@ public struct DSValueRow: View {
         HStack(spacing: DSSpacing.xs) {
             Text(title).dsTextStyle(.body)
             Spacer(minLength: DSSpacing.s)
-            Text(value).dsTextStyle(.body, color: DSColor.textSecondary)
+            if let value { Text(value).dsTextStyle(.body, color: DSColor.textSecondary) }
             Image(systemName: DSIcon.chevron.rawValue)
                 .dsTextStyle(.footnote)
                 .accessibilityHidden(true)

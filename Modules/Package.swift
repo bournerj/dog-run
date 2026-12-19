@@ -3,8 +3,8 @@
 // All feature and library modules live in this one local Swift package.
 //
 //   Library modules   -> Cache, CacheTest, DesignSystem
-//   Component modules -> RunComponent, ProgressComponent, SettingsComponent  (domain + data, no UI framework)
-//   UI modules        -> HomeUI, RunUI, ResultsUI, SettingsUI  (presentation: ViewModels + SwiftUI views)
+//   Component modules -> RunComponent, ProgressComponent, SettingsComponent, RewardsComponent  (domain + data, no UI framework)
+//   UI modules        -> HomeUI, RunUI, ResultsUI, SettingsUI, AchievementsUI, ShopUI  (presentation: ViewModels + SwiftUI views)
 //   App module        -> the Xcode app target (composition root + navigation), see ../project.yml
 //
 // SwiftPM enforces the dependency rules: a target can only `import` what is
@@ -28,10 +28,13 @@ let package = Package(
         .library(name: "RunComponent", targets: ["RunComponent"]),
         .library(name: "ProgressComponent", targets: ["ProgressComponent"]),
         .library(name: "SettingsComponent", targets: ["SettingsComponent"]),
+        .library(name: "RewardsComponent", targets: ["RewardsComponent"]),
         .library(name: "HomeUI", targets: ["HomeUI"]),
         .library(name: "RunUI", targets: ["RunUI"]),
         .library(name: "ResultsUI", targets: ["ResultsUI"]),
         .library(name: "SettingsUI", targets: ["SettingsUI"]),
+        .library(name: "AchievementsUI", targets: ["AchievementsUI"]),
+        .library(name: "ShopUI", targets: ["ShopUI"]),
     ],
     targets: [
         // MARK: Library modules
@@ -64,6 +67,10 @@ let package = Package(
         .target(name: "SettingsComponent", dependencies: ["Cache"]),
         .testTarget(name: "SettingsComponentTests", dependencies: ["SettingsComponent", "CacheTest"]),
 
+        // Bones, achievements and what Biscuit wears, saved on the device.
+        .target(name: "RewardsComponent", dependencies: ["Cache"]),
+        .testTarget(name: "RewardsComponentTests", dependencies: ["RewardsComponent", "CacheTest"]),
+
         // MARK: UI modules
 
         // Home and the course list.
@@ -87,7 +94,7 @@ let package = Package(
         // The results screen after a finished run.
         .target(
             name: "ResultsUI",
-            dependencies: ["RunComponent", "ProgressComponent", "DesignSystem"],
+            dependencies: ["RunComponent", "ProgressComponent", "RewardsComponent", "DesignSystem"],
             resources: [.process("Resources")],
             swiftSettings: uiSwiftSettings
         ),
@@ -100,6 +107,24 @@ let package = Package(
         ),
         .testTarget(name: "SettingsUITests", dependencies: ["SettingsUI", "SettingsComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
 
-        .testTarget(name: "ResultsUITests", dependencies: ["ResultsUI", "RunComponent", "ProgressComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
+        // The achievement cards.
+        .target(
+            name: "AchievementsUI",
+            dependencies: ["RewardsComponent", "DesignSystem"],
+            resources: [.process("Resources")],
+            swiftSettings: uiSwiftSettings
+        ),
+        .testTarget(name: "AchievementsUITests", dependencies: ["AchievementsUI", "RewardsComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
+
+        // Dress Biscuit with bones.
+        .target(
+            name: "ShopUI",
+            dependencies: ["RewardsComponent", "DesignSystem"],
+            resources: [.process("Resources")],
+            swiftSettings: uiSwiftSettings
+        ),
+        .testTarget(name: "ShopUITests", dependencies: ["ShopUI", "RewardsComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
+
+        .testTarget(name: "ResultsUITests", dependencies: ["ResultsUI", "RunComponent", "ProgressComponent", "RewardsComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
     ]
 )

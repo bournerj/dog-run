@@ -26,4 +26,14 @@ public enum DSSize {
     /// The outline round the chosen theme.
     public static let ring: CGFloat = 3
     public static let hairline: CGFloat = 1
+    /// A shop tile's minimum width and height.
+    public static let shopTile: CGFloat = 104
+    /// The colour dot or gear drawing inside a shop tile.
+    public static let shopGlyph: CGFloat = 40
+    /// The dog preview card at the top of the shop.
+    public static let dogPreview: CGFloat = 240
+    /// The narrowest an achievement card gets before the grid drops to one column.
+    public static let achievementCardMin: CGFloat = 240
+    /// The bar showing progress towards an achievement.
+    public static let achievementBar: CGFloat = 10
 }

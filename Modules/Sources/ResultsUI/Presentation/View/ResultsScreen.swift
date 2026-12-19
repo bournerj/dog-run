@@ -1,4 +1,5 @@
 import DesignSystem
+import RewardsComponent
 import RunComponent
 import SwiftUI
 
@@ -15,6 +16,7 @@ struct ResultsScreen: View {
                     time: state.time,
                     badge: badge(state.badge),
                     detail: detail(state.detail),
+                    rewards: rewards(state.reward),
                     spoken: ResultsStrings.accessibility(DSTimeFormat.spoken(state.time), state.stars)
                 ) {
                     if state.next != nil {
@@ -38,6 +40,15 @@ struct ResultsScreen: View {
         case .firstFinish: ResultsStrings.firstFinish
         case nil: nil
         }
+    }
+
+    private func rewards(_ reward: RunReward) -> [LocalizedStringResource] {
+        var lines = [ResultsStrings.bonesEarned(reward.runBones)]
+        for id in reward.completed {
+            guard let kind = DSAchievementKind(rawValue: id.rawValue) else { continue }
+            lines.append(ResultsStrings.achievementUnlocked(String(localized: kind.title)))
+        }
+        return lines
     }
 
     private func detail(_ detail: ResultsState.Detail) -> LocalizedStringResource {

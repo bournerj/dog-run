@@ -8,6 +8,7 @@ public struct DSResultsPanel<Buttons: View>: View {
     private let time: Duration
     private let badge: LocalizedStringResource?
     private let detail: LocalizedStringResource
+    private let rewards: [LocalizedStringResource]
     private let spoken: LocalizedStringResource
     private let buttons: Buttons
 
@@ -17,6 +18,7 @@ public struct DSResultsPanel<Buttons: View>: View {
         time: Duration,
         badge: LocalizedStringResource?,
         detail: LocalizedStringResource,
+        rewards: [LocalizedStringResource] = [],
         spoken: LocalizedStringResource,
         @ViewBuilder buttons: () -> Buttons
     ) {
@@ -25,6 +27,7 @@ public struct DSResultsPanel<Buttons: View>: View {
         self.time = time
         self.badge = badge
         self.detail = detail
+        self.rewards = rewards
         self.spoken = spoken
         self.buttons = buttons()
     }
@@ -41,6 +44,14 @@ public struct DSResultsPanel<Buttons: View>: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(spoken))
             .accessibilityAddTraits(.isHeader)
+            if !rewards.isEmpty {
+                VStack(spacing: DSSpacing.xxs) {
+                    ForEach(Array(rewards.enumerated()), id: \.offset) { _, line in
+                        Text(line).dsTextStyle(.bodyEmphasis)
+                    }
+                }
+                .multilineTextAlignment(.center)
+            }
             Spacer(minLength: DSSpacing.m)
             VStack(spacing: DSSpacing.s) { buttons }
                 .frame(maxWidth: DSSize.cardMaxWidth)

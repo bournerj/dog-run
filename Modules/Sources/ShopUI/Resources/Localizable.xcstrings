@@ -1,0 +1,222 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "shop.buy": {
+      "comment": "Main button in the shop. %1$@ is the name of the item being tried on, %2$lld its price in bones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy %@ · %lld bones"
+          }
+        }
+      }
+    },
+    "shop.close": {
+      "comment": "VoiceOver label for the round back button on the Shop screen. The button shows only an arrow.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "shop.collar": {
+      "comment": "Heading above the collar choices.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collar"
+          }
+        }
+      }
+    },
+    "shop.fur": {
+      "comment": "Heading above the fur colour choices.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fur"
+          }
+        }
+      }
+    },
+    "shop.gear": {
+      "comment": "Heading above the gear choices, such as sunglasses and a cap.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gear"
+          }
+        }
+      }
+    },
+    "shop.item.cap": {
+      "comment": "Name of the cap.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cap"
+          }
+        }
+      }
+    },
+    "shop.item.cocoa": {
+      "comment": "Name of the dark brown fur.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cocoa"
+          }
+        }
+      }
+    },
+    "shop.item.cream": {
+      "comment": "Name of the pale cream fur.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cream"
+          }
+        }
+      }
+    },
+    "shop.item.golden": {
+      "comment": "Name of the golden fur Biscuit starts with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden"
+          }
+        }
+      }
+    },
+    "shop.item.hibiscus": {
+      "comment": "Name of the pink-red collar Biscuit starts with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hibiscus"
+          }
+        }
+      }
+    },
+    "shop.item.lagoon": {
+      "comment": "Name of the blue collar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagoon"
+          }
+        }
+      }
+    },
+    "shop.item.mango": {
+      "comment": "Name of the orange collar.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mango"
+          }
+        }
+      }
+    },
+    "shop.item.none": {
+      "comment": "Choice that puts no gear on Biscuit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "shop.item.shades": {
+      "comment": "Name of the sunglasses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shades"
+          }
+        }
+      }
+    },
+    "shop.need_more": {
+      "comment": "Disabled button in the shop when the player cannot afford the item being tried on. %lld is how many more bones are needed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Need %lld more bones"
+          }
+        }
+      }
+    },
+    "shop.tile.priced": {
+      "comment": "Label under a shop item that is not owned yet. %1$@ is its name, %2$lld its price in bones. The dot is a separator.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld"
+          }
+        }
+      }
+    },
+    "shop.tile.priced_spoken": {
+      "comment": "Spoken by VoiceOver for a shop item that is not owned yet. %1$@ is its name, %2$lld its price in bones.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, costs %lld bones"
+          }
+        }
+      }
+    },
+    "shop.title": {
+      "comment": "Title of the Shop screen, where bones buy things for Biscuit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shop"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

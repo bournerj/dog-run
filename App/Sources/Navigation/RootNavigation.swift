@@ -1,5 +1,7 @@
 import DesignSystem
+import RewardsComponent
 import RunComponent
+import ShopUI
 import SettingsComponent
 import SwiftUI
 
@@ -12,7 +14,7 @@ struct RootNavigation: View {
     private struct Session: Identifiable {
         enum Stage {
             case running
-            case results(time: Duration)
+            case results(time: Duration, highlights: RunHighlights)
         }
 
         let id = UUID()
@@ -23,6 +25,7 @@ struct RootNavigation: View {
     private enum Destination: Hashable {
         case courses
         case settings
+        case achievements
     }
 
     @State private var path: [Destination] = []
@@ -32,10 +35,15 @@ struct RootNavigation: View {
     @State private var lastLevel: Int?
     /// What the player chose in Settings, applied as soon as it changes.
     @State private var settings: Settings
+    /// What Biscuit wears, shown in every 3D scene.
+    @State private var outfit: Outfit
+    /// The Shop replaces Home while it is open: two 3D scenes cannot be alive at once.
+    @State private var showsShop = false
 
     init(compositionRoot: CompositionRoot) {
         self.compositionRoot = compositionRoot
         _settings = State(initialValue: compositionRoot.settings())
+        _outfit = State(initialValue: compositionRoot.outfit())
     }
 
     var body: some View {
@@ -44,11 +52,18 @@ struct RootNavigation: View {
             // draws nothing. So Home goes away while a run is on screen.
             if let session {
                 sessionScreen(session)
+            } else if showsShop {
+                compositionRoot.shopUIAssembler.makeShopScreen(
+                    onOutfitChanged: { outfit = $0 },
+                    onClose: { showsShop = false }
+                )
             } else {
                 NavigationStack(path: $path) {
                     compositionRoot.homeUIAssembler.makeHomeScreen(
                         onPlay: { path.append(.courses) },
-                        onSettings: { path.append(.settings) }
+                        onShop: { showsShop = true },
+                        onSettings: { path.append(.settings) },
+                        onAchievements: { path.append(.achievements) }
                     )
                     .navigationDestination(for: Destination.self) { destination in
                         switch destination {
@@ -58,12 +73,15 @@ struct RootNavigation: View {
                                 .id(coursesVersion)
                         case .settings:
                             compositionRoot.settingsUIAssembler.makeSettingsScreen { settings = $0 }
+                        case .achievements:
+                            compositionRoot.achievementsUIAssembler.makeAchievementsScreen()
                         }
                     }
                 }
             }
         }
         .preferredColorScheme(colorScheme)
+        .environment(\.dsDogOutfit, outfit.designSystem)
     }
 
     private var colorScheme: ColorScheme? {
@@ -85,15 +103,16 @@ struct RootNavigation: View {
                 hapticsEnabled: settings.haptics,
                 onFinished: { run in
                     guard let time = run.finishTime else { return }
-                    self.session?.stage = .results(time: time)
+                    self.session?.stage = .results(time: time, highlights: run.highlights)
                 },
                 onQuit: { leave(toHome: true) }
             )
             .id(session.id)
-        case .results(let time):
+        case .results(let time, let highlights):
             compositionRoot.resultsUIAssembler.makeResultsScreen(
                 level: session.level,
                 time: time,
+                highlights: highlights,
                 onNext: begin,
                 onRetry: { begin(session.level) },
                 onCourses: { leave(toHome: false) }

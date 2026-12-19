@@ -1,0 +1,42 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "achievements.done": {
+      "comment": "Status on a finished achievement card. %lld is the bones it paid.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done · +%lld bones"
+          }
+        }
+      }
+    },
+    "achievements.progress": {
+      "comment": "Status on an unfinished achievement card. %1$lld is how many so far, %2$lld how many are needed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld"
+          }
+        }
+      }
+    },
+    "achievements.title": {
+      "comment": "Title of the Achievements screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievements"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

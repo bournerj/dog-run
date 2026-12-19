@@ -28,8 +28,8 @@ public struct DSStepsCard: View {
                 ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                     HStack(alignment: .top, spacing: DSSpacing.s) {
                         let isGold = index.isMultiple(of: 2)
-                        Text("\(index + 1)")
-                            .dsTextStyle(.footnote, color: isGold ? DSColor.onBoost : DSColor.onSlow)
+                        Text(index + 1, format: .number)
+                            .dsTextStyle(.subheadlineEmphasis, color: isGold ? DSColor.onBoost : DSColor.onSlow)
                             .frame(width: DSSize.stepBadge, height: DSSize.stepBadge)
                             .background(isGold ? DSColor.boost : DSColor.slow, in: Circle())
                             .accessibilityHidden(true)

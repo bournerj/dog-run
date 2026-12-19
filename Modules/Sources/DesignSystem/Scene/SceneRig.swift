@@ -16,7 +16,7 @@ final class SceneRig {
     private static let dashSpacing: Float = 6
     private static let visibleAhead: Float = 90
 
-    init(colors c: SceneColors, model: DSRunSceneModel) {
+    init(colors c: SceneColors, model: DSRunSceneModel, gear: DSDogOutfit.Gear = .none) {
         // The sky: a huge flat backdrop behind the hills.
         var skyMaterial = UnlitMaterial(color: c.sky)
         skyMaterial.faceCulling = .none
@@ -58,7 +58,7 @@ final class SceneRig {
         }
         self.obstacles = obstacles
 
-        let dog = SceneBuilder.Dog(c)
+        let dog = SceneBuilder.Dog(c, gear: gear)
         root.addChild(dog.root)
         self.dog = dog
 
@@ -132,7 +132,7 @@ final class SceneRig {
         if angle == 0 {
             camera.look(at: [0, 1.0, -8], from: [0, 3.3, 6.6], relativeTo: nil)
         } else {
-            let radius: Float = 5.4
+            let radius: Float = 5.4 / Float(model.zoom)
             camera.look(at: [0, 0.75, 0], from: [radius * sin(angle), 1.7, radius * cos(angle)], relativeTo: nil)
         }
     }

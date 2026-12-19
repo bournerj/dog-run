@@ -13,6 +13,42 @@
         }
       }
     },
+    "results.achievement": {
+      "comment": "Line on the results screen when the run completed an achievement. %@ is the achievement's name, for example First finish.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievement unlocked: %@"
+          }
+        }
+      }
+    },
+    "results.bones": {
+      "comment": "Line on the results screen saying how many bones the run paid. %lld is the number; bones are the in-game currency. The first form is for exactly 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%lld bone"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%lld bones"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "results.courses": {
       "comment": "Button on the results screen that goes back to the list of courses.",
       "extractionState": "manual",

@@ -73,6 +73,18 @@
         }
       }
     },
+    "home.achievements": {
+      "comment": "VoiceOver label for the round trophy button at the top right of Home. The button shows only an icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achievements"
+          }
+        }
+      }
+    },
     "home.play": {
       "comment": "Main button on Home. Opens the list of courses.",
       "extractionState": "manual",
@@ -86,13 +98,25 @@
       }
     },
     "home.settings": {
-      "comment": "VoiceOver label for the round gear button on Home that opens Settings. The button shows only an icon.",
+      "comment": "Secondary button on Home that opens Settings.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        }
+      }
+    },
+    "home.shop": {
+      "comment": "Secondary button on Home that opens the shop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shop"
           }
         }
       }

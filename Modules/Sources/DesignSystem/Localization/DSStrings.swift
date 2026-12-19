@@ -28,6 +28,81 @@ enum DSStrings {
         comment: "Spoken by VoiceOver for the padlock beside a course that is not open yet."
     )
 
+    /// The player's bone count, for example 320 bones. %lld is the number; bones are the in-game currency. The first form is for exactly 1.
+    static func bones(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "ds.bones",
+            defaultValue: "\(count)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "The player's bone count, for example 320 bones. %lld is the number; bones are the in-game currency. The first form is for exactly 1."
+        )
+    }
+
+    /// Name of the achievement for finishing a course for the first time.
+    static let firstFinishTitle = LocalizedStringResource(
+        "ds.achievement.first_finish",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Name of the achievement for finishing a course for the first time."
+    )
+
+    /// What the first-finish achievement asks of the player.
+    static let firstFinishDetail = LocalizedStringResource(
+        "ds.achievement.first_finish.detail",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "What the first-finish achievement asks of the player."
+    )
+
+    /// Name of the achievement for tapping exactly on GO.
+    static let perfectLaunchTitle = LocalizedStringResource(
+        "ds.achievement.perfect_launch",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Name of the achievement for tapping exactly on GO."
+    )
+
+    /// What the perfect-launch achievement asks of the player. %lld is how many times, for example 5.
+    static func perfectLaunchDetail(_ goal: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "ds.achievement.perfect_launch.detail",
+            defaultValue: "\(goal)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "What the perfect-launch achievement asks of the player. %lld is how many times, for example 5."
+        )
+    }
+
+    /// Name of the achievement for riding cheetahs.
+    static let cheetahRiderTitle = LocalizedStringResource(
+        "ds.achievement.cheetah_rider",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Name of the achievement for riding cheetahs."
+    )
+
+    /// What the cheetah-rider achievement asks of the player. %lld is how many times, for example 3.
+    static func cheetahRiderDetail(_ goal: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "ds.achievement.cheetah_rider.detail",
+            defaultValue: "\(goal)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "What the cheetah-rider achievement asks of the player. %lld is how many times, for example 3."
+        )
+    }
+
+    /// Name of the achievement for getting past slow animals.
+    static let slowpokeHopperTitle = LocalizedStringResource(
+        "ds.achievement.slowpoke_hopper",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Name of the achievement for getting past slow animals."
+    )
+
+    /// What the slowpoke-hopper achievement asks of the player. %lld is how many, for example 50.
+    static func slowpokeHopperDetail(_ goal: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "ds.achievement.slowpoke_hopper.detail",
+            defaultValue: "\(goal)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "What the slowpoke-hopper achievement asks of the player. %lld is how many, for example 50."
+        )
+    }
+
     /// Spoken by VoiceOver for a row of three stars. %lld is how many are filled, 0 to 3.
     static func starsEarned(_ count: Int) -> LocalizedStringResource {
         LocalizedStringResource(

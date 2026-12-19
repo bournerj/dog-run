@@ -30,10 +30,12 @@ UI_DIRS = [
     "Modules/Sources/RunUI",
     "Modules/Sources/ResultsUI",
     "Modules/Sources/SettingsUI",
+    "Modules/Sources/AchievementsUI",
+    "Modules/Sources/ShopUI",
     "App/Sources",
 ]
 # Modules that own a string catalog.
-CATALOG_MODULES = ["DesignSystem", "HomeUI", "RunUI", "ResultsUI", "SettingsUI"]
+CATALOG_MODULES = ["DesignSystem", "HomeUI", "RunUI", "ResultsUI", "SettingsUI", "AchievementsUI", "ShopUI"]
 # Catalogs whose keys aren't used from Swift (the app's name, for Info.plist).
 # They get every check except "used in code".
 OTHER_CATALOGS = {

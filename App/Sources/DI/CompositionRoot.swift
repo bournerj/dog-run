@@ -1,10 +1,13 @@
+import AchievementsUI
 import Cache
 import Foundation
 import HomeUI
 import ProgressComponent
 import ResultsUI
+import RewardsComponent
 import SettingsComponent
 import SettingsUI
+import ShopUI
 import RunComponent
 import RunUI
 import UIKit
@@ -24,6 +27,7 @@ final class CompositionRoot {
     private let runComponentAssembler = RunComponentAssembler()
     private lazy var progressComponentAssembler = ProgressComponentAssembler(cacheProvider: cacheProvider)
     private lazy var settingsComponentAssembler = SettingsComponentAssembler(cacheProvider: cacheProvider)
+    private lazy var rewardsComponentAssembler = RewardsComponentAssembler(cacheProvider: cacheProvider)
 
     // MARK: UI
 
@@ -43,13 +47,31 @@ final class CompositionRoot {
     lazy var resultsUIAssembler = ResultsUIAssembler(
         getLevels: runComponentAssembler.getLevels,
         getProgress: progressComponentAssembler.getProgress,
-        recordRunResult: progressComponentAssembler.recordRunResult
+        recordRunResult: progressComponentAssembler.recordRunResult,
+        recordRunRewards: rewardsComponentAssembler.recordRunRewards
     )
 
     lazy var settingsUIAssembler = SettingsUIAssembler(
         getSettings: settingsComponentAssembler.getSettings,
         saveSettings: settingsComponentAssembler.saveSettings
     )
+
+    lazy var achievementsUIAssembler = AchievementsUIAssembler(
+        getAchievements: rewardsComponentAssembler.getAchievements
+    )
+
+    lazy var shopUIAssembler = ShopUIAssembler(
+        getShop: rewardsComponentAssembler.getShop,
+        buyItem: rewardsComponentAssembler.buyItem,
+        equipItem: rewardsComponentAssembler.equipItem
+    )
+
+    // MARK: Rewards
+
+    /// What Biscuit is wearing now.
+    func outfit() -> Outfit {
+        rewardsComponentAssembler.getShop().outfit
+    }
 
     // MARK: Settings
 

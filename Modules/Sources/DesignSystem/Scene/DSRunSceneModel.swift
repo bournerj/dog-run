@@ -42,6 +42,8 @@ public struct DSRunSceneModel: Equatable, Sendable {
     /// Where the camera is, in radians round the dog: 0 is straight behind
     /// (the chase view of a run), about 1.1 is the three-quarter view of Home.
     public var cameraAngle: Double
+    /// How close the camera is to the dog on Home and Results: 1 is normal, 2 is twice as near.
+    public var zoom: Double
 
     public init(
         distance: Double = 0,
@@ -53,7 +55,8 @@ public struct DSRunSceneModel: Equatable, Sendable {
         isDucking: Bool = false,
         isRidingCheetah: Bool = false,
         showsStartTreadmill: Bool = true,
-        cameraAngle: Double = 0
+        cameraAngle: Double = 0,
+        zoom: Double = 1
     ) {
         self.distance = distance
         self.stride = stride
@@ -65,6 +68,7 @@ public struct DSRunSceneModel: Equatable, Sendable {
         self.isRidingCheetah = isRidingCheetah
         self.showsStartTreadmill = showsStartTreadmill
         self.cameraAngle = cameraAngle
+        self.zoom = zoom
     }
 
     /// Biscuit waiting on the start treadmill, as on Home.

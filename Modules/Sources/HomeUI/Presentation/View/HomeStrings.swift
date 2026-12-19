@@ -72,11 +72,11 @@ enum HomeStrings {
         )
     }
 
-    /// VoiceOver label for the round gear button on Home that opens Settings. The button shows only an icon.
+    /// Secondary button on Home that opens Settings.
     static let settingsButton = LocalizedStringResource(
         "home.settings",
         bundle: .atURL(Bundle.module.bundleURL),
-        comment: "VoiceOver label for the round gear button on Home that opens Settings. The button shows only an icon."
+        comment: "Secondary button on Home that opens Settings."
     )
 
     /// Spoken by VoiceOver as the value of the course that is chosen.
@@ -84,5 +84,19 @@ enum HomeStrings {
         "courses.state.selected",
         bundle: .atURL(Bundle.module.bundleURL),
         comment: "Spoken by VoiceOver as the value of the course that is chosen."
+    )
+
+    /// VoiceOver label for the round trophy button at the top right of Home. The button shows only an icon.
+    static let achievementsButton = LocalizedStringResource(
+        "home.achievements",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "VoiceOver label for the round trophy button at the top right of Home. The button shows only an icon."
+    )
+
+    /// Secondary button on Home that opens the shop.
+    static let shopButton = LocalizedStringResource(
+        "home.shop",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "Secondary button on Home that opens the shop."
     )
 }

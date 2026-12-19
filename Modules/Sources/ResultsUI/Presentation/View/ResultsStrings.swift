@@ -88,4 +88,24 @@ enum ResultsStrings {
             comment: "Spoken by VoiceOver when the results screen opens. %1$@ is the finish time, for example 56.8 seconds. %2$lld is the stars earned."
         )
     }
+
+    /// Line on the results screen saying how many bones the run paid. %lld is the number; bones are the in-game currency. The first form is for exactly 1.
+    static func bonesEarned(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "results.bones",
+            defaultValue: "\(count)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Line on the results screen saying how many bones the run paid. %lld is the number; bones are the in-game currency. The first form is for exactly 1."
+        )
+    }
+
+    /// Line on the results screen when the run completed an achievement. %@ is the achievement's name, for example First finish.
+    static func achievementUnlocked(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "results.achievement",
+            defaultValue: "\(name)",
+            bundle: .atURL(Bundle.module.bundleURL),
+            comment: "Line on the results screen when the run completed an achievement. %@ is the achievement's name, for example First finish."
+        )
+    }
 }

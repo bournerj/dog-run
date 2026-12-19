@@ -1,6 +1,102 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "ds.achievement.cheetah_rider": {
+      "comment": "Name of the achievement for riding cheetahs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah rider"
+          }
+        }
+      }
+    },
+    "ds.achievement.cheetah_rider.detail": {
+      "comment": "What the cheetah-rider achievement asks of the player. %lld is how many times, for example 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catch a ride on a cheetah, %lld times."
+          }
+        }
+      }
+    },
+    "ds.achievement.first_finish": {
+      "comment": "Name of the achievement for finishing a course for the first time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First finish"
+          }
+        }
+      }
+    },
+    "ds.achievement.first_finish.detail": {
+      "comment": "What the first-finish achievement asks of the player.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cross your first finish line."
+          }
+        }
+      }
+    },
+    "ds.achievement.perfect_launch": {
+      "comment": "Name of the achievement for tapping exactly on GO.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfect launch"
+          }
+        }
+      }
+    },
+    "ds.achievement.perfect_launch.detail": {
+      "comment": "What the perfect-launch achievement asks of the player. %lld is how many times, for example 5.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hit GO exactly on the treadmill, %lld times."
+          }
+        }
+      }
+    },
+    "ds.achievement.slowpoke_hopper": {
+      "comment": "Name of the achievement for getting past slow animals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slowpoke hopper"
+          }
+        }
+      }
+    },
+    "ds.achievement.slowpoke_hopper.detail": {
+      "comment": "What the slowpoke-hopper achievement asks of the player. %lld is how many, for example 50.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hop over %lld snails, turtles and sloths."
+          }
+        }
+      }
+    },
     "ds.action.pause": {
       "comment": "VoiceOver label for the round pause button on the Run screen. The button shows only an icon.",
       "extractionState": "manual",
@@ -9,6 +105,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        }
+      }
+    },
+    "ds.bones": {
+      "comment": "The player's bone count, for example 320 bones. %lld is the number; bones are the in-game currency. The first form is for exactly 1.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bone"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld bones"
+                }
+              }
+            }
           }
         }
       }

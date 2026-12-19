@@ -8,6 +8,7 @@ import SwiftUI
 public struct DSRunScene: View {
     private let model: DSRunSceneModel
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.dsDogOutfit) private var outfit
     @State private var holder = RigHolder()
 
     public init(_ model: DSRunSceneModel) {
@@ -16,14 +17,14 @@ public struct DSRunScene: View {
 
     /// Rebuild the world when the look changes or a different course starts.
     private var identity: String {
-        "\(scheme == .dark)-\(model.obstacles.map { "\($0.kind)\(Int($0.position))" }.joined())"
+        "\(scheme == .dark)-\(outfit)-\(model.obstacles.map { "\($0.kind)\(Int($0.position))" }.joined())"
     }
 
     public var body: some View {
         RealityView { content in
-            let colors = SceneColors(scheme: scheme)
+            let colors = SceneColors(scheme: scheme, outfit: outfit)
             content.camera = .virtual
-            let rig = SceneRig(colors: colors, model: model)
+            let rig = SceneRig(colors: colors, model: model, gear: outfit.gear)
             holder.rig = rig
             content.add(rig.root)
         } update: { _ in
