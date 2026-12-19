@@ -3,8 +3,8 @@ struct GetLevelsUseCase: GetLevels {
 }
 
 struct StartRunUseCase: StartRun {
-    func callAsFunction(level: Level, assist: TimingAssist) -> RunState {
-        RunEngine.start(level: level, assist: assist)
+    func callAsFunction(level: Level, assist: TimingAssist, autoHop: Bool) -> RunState {
+        RunEngine.start(level: level, assist: assist, autoHop: autoHop)
     }
 }
 

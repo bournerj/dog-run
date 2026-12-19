@@ -9,6 +9,10 @@ DEVELOPMENT_TEAM =
 // to something of your own (for example com.yourname) when running on a device.
 BUNDLE_ID_PREFIX = com.example
 
+// The last part of the app's bundle ID. Override it in Local.xcconfig to reuse
+// an App ID you have already registered (free accounts can only create 10 a week).
+APP_ID_SUFFIX = dogrun
+
 // `#include?` means "include if the file exists", so a fresh checkout and CI
 // work without a Local.xcconfig.
 #include? "Local.xcconfig"

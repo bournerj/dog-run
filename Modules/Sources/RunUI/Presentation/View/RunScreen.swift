@@ -3,6 +3,7 @@ import RunComponent
 import SwiftUI
 
 struct RunScreen: View {
+    let hapticsEnabled: Bool
     @State var viewModel: any RunViewModel
     @State private var isTouching = false
 
@@ -32,7 +33,8 @@ struct RunScreen: View {
         }
         .task { await frameLoop() }
         .sensoryFeedback(trigger: state.outcome?.sequence) { _, _ in
-            switch state.outcome?.result {
+            guard hapticsEnabled else { return nil }
+            return switch state.outcome?.result {
             case .collected: .success
             case .dodged: .impact
             case .hit: .warning

@@ -36,6 +36,8 @@ public struct RunState: Sendable, Equatable {
 
     public let level: Level
     public let assist: TimingAssist
+    /// Whether the dog clears every slow-down by itself.
+    public let autoHop: Bool
     public internal(set) var phase: Phase = .countdown
     /// Seconds since GO. Negative while counting down.
     public internal(set) var clock: Double = -RunTuning.countdownSeconds
@@ -71,9 +73,10 @@ public struct RunState: Sendable, Equatable {
     /// The encounter the Wait for me pause was already answered for.
     var answeredWait: Int?
 
-    init(level: Level, assist: TimingAssist) {
+    init(level: Level, assist: TimingAssist, autoHop: Bool = false) {
         self.level = level
         self.assist = assist
+        self.autoHop = autoHop
     }
 
     /// How many encounters are done with, in course order.

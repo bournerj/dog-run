@@ -85,6 +85,18 @@
         }
       }
     },
+    "home.settings": {
+      "comment": "VoiceOver label for the round gear button on Home that opens Settings. The button shows only an icon.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
     "home.subtitle": {
       "comment": "Line under the game's name on Home. Biscuit is the dog's name.",
       "extractionState": "manual",

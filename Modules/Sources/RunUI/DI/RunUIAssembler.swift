@@ -28,12 +28,15 @@ public struct RunUIAssembler {
     public func makeRunScreen(
         level: Level,
         assist: TimingAssist,
+        autoHop: Bool = false,
+        hapticsEnabled: Bool = true,
         onFinished: @escaping (RunState) -> Void,
         onQuit: @escaping () -> Void
     ) -> some View {
-        RunScreen(viewModel: RealRunViewModel(
+        RunScreen(hapticsEnabled: hapticsEnabled, viewModel: RealRunViewModel(
             level: level,
             assist: assist,
+            autoHop: autoHop,
             startRun: startRun,
             advanceRun: advanceRun,
             tapInRun: tapInRun,

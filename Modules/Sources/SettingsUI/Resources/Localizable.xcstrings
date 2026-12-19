@@ -1,0 +1,270 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "settings.assist.note": {
+      "comment": "Note under the list of timing assists. VoiceOver and Switch Control are Apple accessibility features and keep their names.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies to every course. When VoiceOver or Switch Control is on, Wait for me is chosen for you the first time. You can change it here at any time."
+          }
+        }
+      }
+    },
+    "settings.assist.standard": {
+      "comment": "Timing assist choice with no extra help.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard"
+          }
+        }
+      }
+    },
+    "settings.assist.standard_detail": {
+      "comment": "Explains the Standard timing assist. The dodge window is how much time the player has to jump or duck.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The dodge window as designed."
+          }
+        }
+      }
+    },
+    "settings.assist.wait_for_me": {
+      "comment": "Timing assist choice where the game stops at each obstacle until the player acts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for me"
+          }
+        }
+      }
+    },
+    "settings.assist.wait_for_me_detail": {
+      "comment": "Explains the Wait for me timing assist.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The game pauses at each obstacle until you jump or duck. No timing needed."
+          }
+        }
+      }
+    },
+    "settings.assist.wide": {
+      "comment": "Timing assist choice that gives more time to jump or duck.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wide"
+          }
+        }
+      }
+    },
+    "settings.assist.wide_detail": {
+      "comment": "Explains the Wide timing assist.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The window is 50 percent longer, and a near miss still counts as good."
+          }
+        }
+      }
+    },
+    "settings.auto_hop": {
+      "comment": "Switch that makes the dog jump or duck by itself to clear every slow-down.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-hop obstacles"
+          }
+        }
+      }
+    },
+    "settings.auto_hop_note": {
+      "comment": "Note under the accessibility options, explaining the Auto-hop switch. A boost is a speed-up such as food.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auto-hop clears every slow-down for you, jumping or ducking as needed. Boosts still need you to run into them. Tapping anywhere on screen always counts."
+          }
+        }
+      }
+    },
+    "settings.haptics": {
+      "comment": "Switch that turns vibration feedback on or off. Haptics are small taps felt through the phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
+          }
+        }
+      }
+    },
+    "settings.music": {
+      "comment": "Switch that turns the game's music on or off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music"
+          }
+        }
+      }
+    },
+    "settings.reduce_motion": {
+      "comment": "Switch that calms the game's movement, such as camera shake, for people sensitive to motion.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reduce motion"
+          }
+        }
+      }
+    },
+    "settings.section.accessibility": {
+      "comment": "Heading above the options that make the game easier to play. Shown in capital letters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessibility"
+          }
+        }
+      }
+    },
+    "settings.section.appearance": {
+      "comment": "Heading above the theme choice. Shown in capital letters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appearance"
+          }
+        }
+      }
+    },
+    "settings.section.sound_and_touch": {
+      "comment": "Heading above the switches for sound effects, music and haptics. Shown in capital letters.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound and touch"
+          }
+        }
+      }
+    },
+    "settings.sound_effects": {
+      "comment": "Switch that turns the game's sound effects on or off.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound effects"
+          }
+        }
+      }
+    },
+    "settings.theme": {
+      "comment": "Name of the theme choice, read aloud by VoiceOver. The choice is light, dark, or following the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Theme"
+          }
+        }
+      }
+    },
+    "settings.theme.dark": {
+      "comment": "Theme choice that is always dark.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        }
+      }
+    },
+    "settings.theme.light": {
+      "comment": "Theme choice that is always light.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        }
+      }
+    },
+    "settings.theme.system": {
+      "comment": "Theme choice that follows the device's light or dark setting.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "settings.timing_assist": {
+      "comment": "Row that opens a list of ways to make jumping and ducking more forgiving. Also the title of that list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timing assist"
+          }
+        }
+      }
+    },
+    "settings.title": {
+      "comment": "Title of the Settings screen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

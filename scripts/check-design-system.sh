@@ -8,7 +8,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 
 # Code that must only use the design system.
-paths=(Modules/Sources/HomeUI Modules/Sources/RunUI Modules/Sources/ResultsUI App/Sources)
+paths=(Modules/Sources/HomeUI Modules/Sources/RunUI Modules/Sources/ResultsUI Modules/Sources/SettingsUI App/Sources)
 
 # Pattern | what to use instead
 rules=(

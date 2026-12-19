@@ -3,8 +3,8 @@
 // All feature and library modules live in this one local Swift package.
 //
 //   Library modules   -> Cache, CacheTest, DesignSystem
-//   Component modules -> RunComponent, ProgressComponent  (domain + data, no UI framework)
-//   UI modules        -> HomeUI, RunUI, ResultsUI  (presentation: ViewModels + SwiftUI views)
+//   Component modules -> RunComponent, ProgressComponent, SettingsComponent  (domain + data, no UI framework)
+//   UI modules        -> HomeUI, RunUI, ResultsUI, SettingsUI  (presentation: ViewModels + SwiftUI views)
 //   App module        -> the Xcode app target (composition root + navigation), see ../project.yml
 //
 // SwiftPM enforces the dependency rules: a target can only `import` what is
@@ -27,9 +27,11 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
         .library(name: "RunComponent", targets: ["RunComponent"]),
         .library(name: "ProgressComponent", targets: ["ProgressComponent"]),
+        .library(name: "SettingsComponent", targets: ["SettingsComponent"]),
         .library(name: "HomeUI", targets: ["HomeUI"]),
         .library(name: "RunUI", targets: ["RunUI"]),
         .library(name: "ResultsUI", targets: ["ResultsUI"]),
+        .library(name: "SettingsUI", targets: ["SettingsUI"]),
     ],
     targets: [
         // MARK: Library modules
@@ -58,6 +60,10 @@ let package = Package(
         .target(name: "ProgressComponent", dependencies: ["Cache"]),
         .testTarget(name: "ProgressComponentTests", dependencies: ["ProgressComponent", "CacheTest"]),
 
+        // What the player has chosen in Settings, saved on the device.
+        .target(name: "SettingsComponent", dependencies: ["Cache"]),
+        .testTarget(name: "SettingsComponentTests", dependencies: ["SettingsComponent", "CacheTest"]),
+
         // MARK: UI modules
 
         // Home and the course list.
@@ -85,6 +91,15 @@ let package = Package(
             resources: [.process("Resources")],
             swiftSettings: uiSwiftSettings
         ),
+        // Settings and Timing assist.
+        .target(
+            name: "SettingsUI",
+            dependencies: ["SettingsComponent", "DesignSystem"],
+            resources: [.process("Resources")],
+            swiftSettings: uiSwiftSettings
+        ),
+        .testTarget(name: "SettingsUITests", dependencies: ["SettingsUI", "SettingsComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
+
         .testTarget(name: "ResultsUITests", dependencies: ["ResultsUI", "RunComponent", "ProgressComponent", "CacheTest"], swiftSettings: uiSwiftSettings),
     ]
 )

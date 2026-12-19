@@ -16,13 +16,17 @@ public enum DSTextStyle {
     case body
     case bodyEmphasis
     case subheadline
+    /// A short label that needs more weight, such as a theme name. Medium.
+    case subheadlineMedium
+    /// The same, when chosen. Bold.
+    case subheadlineEmphasis
     case footnote
     case caption
 
     var color: Color {
         switch self {
         case .hero, .score, .display, .heading, .subtitle, .body, .bodyEmphasis: DSColor.label
-        case .subheadline, .footnote, .caption: DSColor.textSecondary
+        case .subheadline, .subheadlineMedium, .subheadlineEmphasis, .footnote, .caption: DSColor.textSecondary
         }
     }
 
@@ -37,7 +41,8 @@ public enum DSTextStyle {
     var weight: Font.Weight {
         switch self {
         case .hero, .score: .heavy
-        case .display, .heading, .bodyEmphasis: .bold
+        case .display, .heading, .bodyEmphasis, .subheadlineEmphasis: .bold
+        case .subheadlineMedium: .medium
         case .subtitle: .semibold
         case .body, .subheadline, .footnote, .caption: .regular
         }
@@ -52,7 +57,7 @@ public enum DSTextStyle {
         case .heading: 28
         case .subtitle: 20
         case .body, .bodyEmphasis: 17
-        case .subheadline: 15
+        case .subheadline, .subheadlineMedium, .subheadlineEmphasis: 15
         case .footnote: 13
         case .caption: 12
         }
@@ -64,7 +69,7 @@ public enum DSTextStyle {
         case .heading: .title
         case .subtitle: .title3
         case .body, .bodyEmphasis: .body
-        case .subheadline: .subheadline
+        case .subheadline, .subheadlineMedium, .subheadlineEmphasis: .subheadline
         case .footnote: .footnote
         case .caption: .caption
         }

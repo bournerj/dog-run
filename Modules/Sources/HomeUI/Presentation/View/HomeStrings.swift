@@ -72,6 +72,13 @@ enum HomeStrings {
         )
     }
 
+    /// VoiceOver label for the round gear button on Home that opens Settings. The button shows only an icon.
+    static let settingsButton = LocalizedStringResource(
+        "home.settings",
+        bundle: .atURL(Bundle.module.bundleURL),
+        comment: "VoiceOver label for the round gear button on Home that opens Settings. The button shows only an icon."
+    )
+
     /// Spoken by VoiceOver as the value of the course that is chosen.
     static let courseSelected = LocalizedStringResource(
         "courses.state.selected",

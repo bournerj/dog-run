@@ -5,6 +5,9 @@ public enum DSIcon: String {
     case star = "star.fill"
     case starEmpty = "star"
     case back = "chevron.left"
+    case settings = "gearshape.fill"
+    case check = "checkmark"
+    case chevron = "chevron.right"
     /// The arrow that marks a speed-up when colour is not enough.
     case boostArrow = "arrow.up"
     /// The arrow that marks a slow-down when colour is not enough.

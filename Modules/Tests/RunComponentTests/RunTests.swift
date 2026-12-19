@@ -420,4 +420,39 @@ import Testing
             #expect(positions.allSatisfy { $0 > 0 && $0 < level.length })
         }
     }
+
+    // MARK: Auto-hop
+
+    private func autoHopRun(_ kind: EncounterKind, elevated: Bool = false) -> RunState {
+        let course = Level(
+            number: 1, length: 400, parTime: .seconds(30), goldTime: .seconds(20), starsToUnlock: 0,
+            encounters: [Encounter(kind: kind, position: 120, isElevated: elevated)]
+        )
+        let state = assembler.startRun(level: course, assist: .standard, autoHop: true)
+        return run(run(state, seconds: 3.5), seconds: 7)
+    }
+
+    @Test func autoHopJumpsOverATurtleWithoutATap() {
+        #expect(autoHopRun(.turtle).lastOutcome?.result == .dodged)
+    }
+
+    @Test func autoHopJumpsOverASnailWithoutATap() {
+        #expect(autoHopRun(.snail).lastOutcome?.result == .dodged)
+    }
+
+    @Test func autoHopDucksUnderASlothWithoutAHold() {
+        #expect(autoHopRun(.sloth).lastOutcome?.result == .dodged)
+    }
+
+    @Test func autoHopLeavesBoostsToThePlayer() {
+        #expect(autoHopRun(.treadmill).lastOutcome?.result == .collected)
+        // Floating food needs a jump, which Auto-hop does not do.
+        #expect(autoHopRun(.food, elevated: true).collected.isEmpty)
+    }
+
+    @Test func withoutAutoHopATurtleIsAHit() {
+        let state = run(running(.turtle), seconds: 7)
+
+        #expect(state.lastOutcome?.result == .hit)
+    }
 }

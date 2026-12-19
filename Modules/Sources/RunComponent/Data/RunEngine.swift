@@ -2,8 +2,8 @@ import Foundation
 
 /// The rules of a run. All of them live here; the use cases just call it.
 enum RunEngine {
-    static func start(level: Level, assist: TimingAssist) -> RunState {
-        RunState(level: level, assist: assist)
+    static func start(level: Level, assist: TimingAssist, autoHop: Bool) -> RunState {
+        RunState(level: level, assist: assist, autoHop: autoHop)
     }
 
     // MARK: Time
@@ -100,6 +100,16 @@ enum RunEngine {
                 return
             }
             let reach = RunTuning.reach(of: encounter.kind, assist: state.assist)
+            if state.autoHop, encounter.kind.isSlowDown, let move = encounter.move,
+               state.answeredWait != state.nextEncounter,
+               state.timeToArrival(of: encounter) <= RunTuning.autoHopLead {
+                // Auto-hop: the dog clears it without being asked.
+                state.answeredWait = state.nextEncounter
+                switch move {
+                case .jump: if state.jumpProgress == nil { state.jumpProgress = 0 }
+                case .duck: state.autoDuckRemaining = RunTuning.autoDuckSeconds
+                }
+            }
             if state.assist == .waitForMe, encounter.move != nil, state.answeredWait != state.nextEncounter,
                state.timeToArrival(of: encounter) <= RunTuning.waitLead,
                state.distance < encounter.position - reach {

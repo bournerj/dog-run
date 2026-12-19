@@ -18,6 +18,9 @@ enum RunTuning {
     static let launchEarliest = -1.0
 
     /// How long a jump lasts, from take-off to landing.
+    /// How long before reaching a slow-down Auto-hop starts the move, so the
+    /// dog is at the top of its jump as it passes.
+    static let autoHopLead = 0.3
     static let jumpSeconds = 0.62
     /// The dog counts as in the air above this share of the jump's height.
     static let airborneHeight = 0.35

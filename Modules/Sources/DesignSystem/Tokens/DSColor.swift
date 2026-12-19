@@ -17,6 +17,8 @@ public enum DSColor {
     public static let accent = Color("Accent", bundle: .module)
     public static let onAccent = Color("OnAccent", bundle: .module)
     public static let destructive = Color("Destructive", bundle: .module)
+    /// A faint outline around a small preview picture.
+    public static let shadowSoft = Color("ShadowSoft", bundle: .module)
     /// The dark wash behind a pause card or alert.
     public static let dimming = Color("Dimming", bundle: .module)
 

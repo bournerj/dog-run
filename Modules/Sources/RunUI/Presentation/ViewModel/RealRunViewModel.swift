@@ -16,6 +16,7 @@ final class RealRunViewModel: RunViewModel {
     @ObservationIgnored private var tipDecisions: [Int: Bool] = [:]
     @ObservationIgnored private let level: Level
     @ObservationIgnored private let assist: TimingAssist
+    @ObservationIgnored private let autoHop: Bool
     @ObservationIgnored private let onFinished: (RunState) -> Void
     @ObservationIgnored private let onQuit: () -> Void
 
@@ -38,6 +39,7 @@ final class RealRunViewModel: RunViewModel {
     init(
         level: Level,
         assist: TimingAssist,
+        autoHop: Bool = false,
         startRun: any StartRun,
         advanceRun: any AdvanceRun,
         tapInRun: any TapInRun,
@@ -48,6 +50,7 @@ final class RealRunViewModel: RunViewModel {
     ) {
         self.level = level
         self.assist = assist
+        self.autoHop = autoHop
         self.startRun = startRun
         self.advanceRun = advanceRun
         self.tapInRun = tapInRun
@@ -55,7 +58,7 @@ final class RealRunViewModel: RunViewModel {
         self.showTipOnce = showTipOnce
         self.onFinished = onFinished
         self.onQuit = onQuit
-        state = RunScreenState(run: startRun(level: level, assist: assist))
+        state = RunScreenState(run: startRun(level: level, assist: assist, autoHop: autoHop))
         refresh()
     }
 
@@ -108,7 +111,7 @@ final class RealRunViewModel: RunViewModel {
         sinceFinish = nil
         didReportFinish = false
         lastShownSequence = 0
-        state = RunScreenState(run: startRun(level: level, assist: assist))
+        state = RunScreenState(run: startRun(level: level, assist: assist, autoHop: autoHop))
         refresh()
     }
 

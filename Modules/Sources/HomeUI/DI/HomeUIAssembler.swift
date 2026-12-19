@@ -13,8 +13,8 @@ public struct HomeUIAssembler {
         self.getProgress = getProgress
     }
 
-    public func makeHomeScreen(onPlay: @escaping () -> Void) -> some View {
-        HomeScreen(onPlay: onPlay)
+    public func makeHomeScreen(onPlay: @escaping () -> Void, onSettings: @escaping () -> Void) -> some View {
+        HomeScreen(onPlay: onPlay, onSettings: onSettings)
     }
 
     /// `preselected` is the course to have chosen when the list opens.

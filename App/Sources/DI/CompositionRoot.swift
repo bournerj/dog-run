@@ -3,6 +3,8 @@ import Foundation
 import HomeUI
 import ProgressComponent
 import ResultsUI
+import SettingsComponent
+import SettingsUI
 import RunComponent
 import RunUI
 import UIKit
@@ -21,6 +23,7 @@ final class CompositionRoot {
 
     private let runComponentAssembler = RunComponentAssembler()
     private lazy var progressComponentAssembler = ProgressComponentAssembler(cacheProvider: cacheProvider)
+    private lazy var settingsComponentAssembler = SettingsComponentAssembler(cacheProvider: cacheProvider)
 
     // MARK: UI
 
@@ -43,12 +46,30 @@ final class CompositionRoot {
         recordRunResult: progressComponentAssembler.recordRunResult
     )
 
+    lazy var settingsUIAssembler = SettingsUIAssembler(
+        getSettings: settingsComponentAssembler.getSettings,
+        saveSettings: settingsComponentAssembler.saveSettings
+    )
+
     // MARK: Settings
 
-    /// How forgiving the tap timing is. Until Settings has a choice, VoiceOver
-    /// and Switch Control players get "Wait for me", as the design says.
-    var timingAssist: TimingAssist {
-        UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning ? .waitForMe : .standard
+    func settings() -> Settings {
+        settingsComponentAssembler.getSettings()
+    }
+
+
+    /// How forgiving the timing is. Until the player has chosen, VoiceOver and
+    /// Switch Control players get "Wait for me", as the design says.
+    func timingAssist(for settings: Settings) -> TimingAssist {
+        if !settings.isTimingAssistChosen,
+           UIAccessibility.isVoiceOverRunning || UIAccessibility.isSwitchControlRunning {
+            return .waitForMe
+        }
+        switch settings.timingAssist {
+        case .standard: return .standard
+        case .wide: return .wide
+        case .waitForMe: return .waitForMe
+        }
     }
 
     private static func cacheDirectory() -> URL {

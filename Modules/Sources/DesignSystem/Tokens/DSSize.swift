@@ -17,5 +17,11 @@ public enum DSSize {
     public static let cardMaxWidth: CGFloat = 480
     /// The widest content may be on iPad.
     public static let contentMaxWidth: CGFloat = 560
+    /// The height of a mini scene in the theme picker.
+    public static let themePreview: CGFloat = 64
+    /// The tick badge on a chosen theme.
+    public static let iconSmall: CGFloat = 20
+    /// The outline round the chosen theme.
+    public static let ring: CGFloat = 3
     public static let hairline: CGFloat = 1
 }
