@@ -49,9 +49,9 @@ final class SceneRig {
             case .snail: SceneBuilder.makeSnail(c)
             case .turtle: SceneBuilder.makeTurtle(c)
             case .sloth: SceneBuilder.makeSloth(c)
-            case .food: SceneBuilder.makeFood(c)
-            case .treadmill: SceneBuilder.makeTreadmill(c, belt: 3.0)
-            case .cheetah: SceneBuilder.makeCheetah(c)
+            case .food: SceneBuilder.makeFood(c, elevated: obstacle.isElevated)
+            case .treadmill: SceneBuilder.marked(SceneBuilder.makeTreadmill(c, belt: 3.0), with: SceneBuilder.makeRing(c, radiusX: 1.6, radiusZ: 2.3))
+            case .cheetah: SceneBuilder.marked(SceneBuilder.makeCheetah(c), with: SceneBuilder.makeRing(c, radiusX: 1.4, radiusZ: 2.0))
             }
             root.addChild(entity)
             obstacles.append(entity)
@@ -103,13 +103,10 @@ final class SceneRig {
             entity.isEnabled = visible
             guard visible else { continue }
             entity.position = [0, 0, z]
-            if obstacle.kind == .food {
-                entity.orientation = simd_quatf(angle: distance * 0.6, axis: [0, 1, 0])
-                entity.position.y = (obstacle.isElevated ? 1.0 : 0) + 0.12 * sin(distance * 0.5)
-            }
-            if obstacle.kind == .cheetah {
-                // The cheetah waits facing the dog's way, stretching its legs.
-                entity.orientation = simd_quatf(angle: 0, axis: [0, 1, 0])
+            if obstacle.kind == .food, let item = entity.findEntity(named: "item") {
+                // The treat spins and bobs; its ring stays on the ground.
+                item.orientation = simd_quatf(angle: distance * 0.6, axis: [0, 1, 0])
+                item.position.y = (obstacle.isElevated ? 1.0 : 0) + 0.12 * sin(distance * 0.5)
             }
         }
 

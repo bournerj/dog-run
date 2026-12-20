@@ -107,6 +107,103 @@ enum SceneBuilder {
         }
     }
 
+    // MARK: Markers
+
+    /// A flat triangle in the XY plane, facing the chase camera.
+    private static func triangleMesh(pointingUp: Bool, width: Float, height: Float) -> MeshResource {
+        let half = width / 2
+        var descriptor = MeshDescriptor(name: "arrow")
+        descriptor.positions = MeshBuffer(pointingUp
+            ? [SIMD3<Float>(-half, 0, 0), SIMD3<Float>(half, 0, 0), SIMD3<Float>(0, height, 0)]
+            : [SIMD3<Float>(-half, height, 0), SIMD3<Float>(0, 0, 0), SIMD3<Float>(half, height, 0)])
+        descriptor.normals = MeshBuffer([SIMD3<Float>](repeating: [0, 0, 1], count: 3))
+        descriptor.textureCoordinates = MeshBuffer([SIMD2<Float>](repeating: [0.5, 0.5], count: 3))
+        descriptor.primitives = .triangles([0, 1, 2])
+        return (try? MeshResource.generate(from: [descriptor])) ?? .generateBox(size: 0.1)
+    }
+
+    private static func flat(_ mesh: MeshResource, _ color: UIColor, at position: SIMD3<Float>) -> ModelEntity {
+        var material = SimpleMaterial(color: color, roughness: 1, isMetallic: false)
+        material.faceCulling = .none
+        let entity = ModelEntity(mesh: mesh, materials: [material])
+        entity.position = position
+        return entity
+    }
+
+    /// Two white arrows with a dark rim, floating above an obstacle: up means
+    /// jump, down means crouch. The same marker for good and bad.
+    static func makeArrows(_ c: SceneColors, up: Bool, at height: Float) -> Entity {
+        let e = Entity()
+        let width: Float = 0.85
+        let tall: Float = 0.7
+        for index in 0..<2 {
+            let y = height + Float(index) * tall * 0.85
+            let z = Float(index) * 0.03
+            e.addChild(flat(triangleMesh(pointingUp: up, width: width * 1.32, height: tall * 1.3), c.ink, at: [0, y - tall * 0.12, z - 0.01]))
+            e.addChild(flat(triangleMesh(pointingUp: up, width: width, height: tall), .white, at: [0, y, z]))
+        }
+        return e
+    }
+
+    /// A square teal pad with a dark edge and white dashes: the ground you must
+    /// not touch.
+    static func makePad(_ c: SceneColors, width: Float, depth: Float) -> Entity {
+        let e = Entity()
+        e.addChild(box([width + 0.2, 0.03, depth + 0.2], c.ink, at: [0, 0.035, 0], corner: 0))
+        e.addChild(box([width, 0.04, depth], c.slow, at: [0, 0.045, 0], corner: 0))
+        let inset: Float = 0.22
+        let hx = width / 2 - inset
+        let hz = depth / 2 - inset
+        func dashes(from a: SIMD2<Float>, to b: SIMD2<Float>) {
+            let length = simd_length(b - a)
+            let count = max(2, Int(length / 0.55))
+            for step in 0..<count {
+                let t = (Float(step) + 0.5) / Float(count)
+                let p = a + (b - a) * t
+                let alongX = abs(b.x - a.x) > abs(b.y - a.y)
+                e.addChild(box(
+                    alongX ? [length / Float(count) * 0.55, 0.02, 0.07] : [0.07, 0.02, length / Float(count) * 0.55],
+                    UIColor.white, at: [p.x, 0.075, p.y], corner: 0
+                ))
+            }
+        }
+        dashes(from: [-hx, -hz], to: [hx, -hz])
+        dashes(from: [-hx, hz], to: [hx, hz])
+        dashes(from: [-hx, -hz], to: [-hx, hz])
+        dashes(from: [hx, -hz], to: [hx, hz])
+        return e
+    }
+
+    /// A round gold ring with a dark rim: collect it by running into it.
+    static func makeRing(_ c: SceneColors, radiusX: Float, radiusZ: Float) -> Entity {
+        let e = Entity()
+        let segments = 32
+        for index in 0..<segments {
+            let angle = Float(index) / Float(segments) * 2 * .pi
+            let x = radiusX * cos(angle)
+            let z = radiusZ * sin(angle)
+            // Tangent of the ellipse, for the segment's heading.
+            let tangent = atan2(radiusZ * cos(angle), -radiusX * sin(angle))
+            let length = Float(2) * .pi * max(radiusX, radiusZ) / Float(segments) * 1.25
+            let rim = box([length, 0.03, 0.74], c.ink, at: [x, 0.035, z], corner: 0)
+            rim.orientation = simd_quatf(angle: -tangent, axis: [0, 1, 0])
+            e.addChild(rim)
+            let gold = box([length, 0.04, 0.5], c.boost, at: [x, 0.05, z], corner: 0)
+            gold.orientation = simd_quatf(angle: -tangent, axis: [0, 1, 0])
+            e.addChild(gold)
+        }
+        return e
+    }
+
+    /// An obstacle on its own marker, so the marker keeps still while the
+    /// obstacle itself moves.
+    static func marked(_ item: Entity, with markers: Entity...) -> Entity {
+        let e = Entity()
+        for marker in markers { e.addChild(marker) }
+        e.addChild(item)
+        return e
+    }
+
     // MARK: Obstacles
 
     static func makeSnail(_ c: SceneColors) -> Entity {
@@ -120,7 +217,7 @@ enum SceneBuilder {
             e.addChild(sphere(0.05, c.ink, at: [side * 0.1, 0.55, -0.4]))
         }
         e.scale = [1.4, 1.4, 1.4]
-        return e
+        return marked(e, with: makePad(c, width: 2.6, depth: 3.2), makeArrows(c, up: true, at: 1.7))
     }
 
     static func makeTurtle(_ c: SceneColors) -> Entity {
@@ -134,7 +231,7 @@ enum SceneBuilder {
             e.addChild(sphere(0.13, c.turtle, at: [x, 0.1, z], scale: [1, 0.7, 1.2]))
         }
         e.scale = [1.5, 1.5, 1.5]
-        return e
+        return marked(e, with: makePad(c, width: 3.0, depth: 3.4), makeArrows(c, up: true, at: 1.6))
     }
 
     static func makeSloth(_ c: SceneColors) -> Entity {
@@ -143,9 +240,16 @@ enum SceneBuilder {
         for side: Float in [-1, 1] {
             e.addChild(cylinder(2.7, 0.09, c.ear, at: [side * 1.5, 1.35, 0]))
         }
-        let beam = cylinder(3.1, 0.09, c.ear, at: [0, 2.65, 0])
+        let beam = cylinder(3.1, 0.12, c.slow, at: [0, 2.65, 0])
         beam.orientation = simd_quatf(angle: .pi / 2, axis: [0, 0, 1])
         e.addChild(beam)
+        for index in 0..<8 {
+            let stripe = box([0.1, 0.2, 0.05], UIColor.white, at: [-1.4 + Float(index) * 0.4, 2.65, 0.1], corner: 0.01)
+            stripe.orientation = simd_quatf(angle: 0.7, axis: [0, 0, 1])
+            e.addChild(stripe)
+        }
+        e.addChild(makePad(c, width: 3.4, depth: 1.8))
+        e.addChild(makeArrows(c, up: false, at: 3.1))
         e.addChild(sphere(0.42, c.sloth, at: [0, 2.05, 0], scale: [1, 1.15, 0.9]))
         e.addChild(sphere(0.26, c.sloth, at: [0, 1.62, -0.05]))
         e.addChild(sphere(0.17, c.snout, at: [0, 1.62, -0.2], scale: [1.2, 0.9, 0.5]))
@@ -159,7 +263,20 @@ enum SceneBuilder {
         return e
     }
 
-    static func makeFood(_ c: SceneColors) -> Entity {
+    /// The treat sits in a ring on the ground; a floating one also gets the
+    /// jump arrows. The treat itself is the child named "item".
+    static func makeFood(_ c: SceneColors, elevated: Bool) -> Entity {
+        let item = makeFoodItem(c)
+        item.name = "item"
+        var markers: [Entity] = [makeRing(c, radiusX: 1.0, radiusZ: 1.0)]
+        if elevated { markers.append(makeArrows(c, up: true, at: 2.6)) }
+        let e = Entity()
+        for marker in markers { e.addChild(marker) }
+        e.addChild(item)
+        return e
+    }
+
+    private static func makeFoodItem(_ c: SceneColors) -> Entity {
         let e = Entity()
         let meat = sphere(0.3, c.food, at: [0, 0.8, 0], scale: [1, 0.85, 1.2])
         e.addChild(meat)
