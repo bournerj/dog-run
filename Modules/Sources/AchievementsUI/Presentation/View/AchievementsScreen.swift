@@ -18,17 +18,19 @@ struct AchievementsScreen: View {
         .task { viewModel.load() }
     }
 
+    @ViewBuilder
     private func card(_ achievement: Achievement, tint: DSAchievementCard.Tint) -> some View {
-        let kind = DSAchievementKind(rawValue: achievement.id.rawValue)
-        return DSAchievementCard(
-            title: kind?.title ?? "",
-            status: achievement.isDone
-                ? AchievementsStrings.done(achievement.reward)
-                : AchievementsStrings.progress(achievement.progress, achievement.goal),
-            detail: kind?.detail(goal: achievement.goal) ?? "",
-            fraction: achievement.fraction,
-            isDone: achievement.isDone,
-            tint: tint
-        )
+        if let kind = DSAchievementKind(rawValue: achievement.id.rawValue) {
+            DSAchievementCard(
+                title: kind.title,
+                status: achievement.isDone
+                    ? AchievementsStrings.done(achievement.reward)
+                    : AchievementsStrings.progress(achievement.progress, achievement.goal),
+                detail: kind.detail(goal: achievement.goal),
+                fraction: achievement.fraction,
+                isDone: achievement.isDone,
+                tint: tint
+            )
+        }
     }
 }

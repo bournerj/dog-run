@@ -22,11 +22,14 @@ public struct DSCountdown: View {
         self.spoken = hint
     }
 
+    /// The number, or the word, as it is read out and shown.
+    private var label: Text {
+        if let number { Text(number, format: .number) } else { Text(text ?? spoken) }
+    }
+
     public var body: some View {
         VStack(spacing: DSSpacing.m) {
-            Group {
-                if let number { Text(number, format: .number) } else if let text { Text(text) }
-            }
+            label
             .dsTextStyle(.hero, color: DSColor.onAccent)
             .shadow(color: DSColor.dimming, radius: DSSpacing.xs)
             if let hint {
@@ -38,7 +41,7 @@ public struct DSCountdown: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(number.map { "\($0)" } ?? ""))
+        .accessibilityLabel(label)
         .accessibilityHint(Text(spoken))
     }
 }

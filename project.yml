@@ -64,6 +64,7 @@ schemes:
       config: Debug
       targets:
         - package: Modules/CacheTests
+        - package: Modules/DesignSystemTests
         - package: Modules/RunComponentTests
         - package: Modules/ProgressComponentTests
         - package: Modules/HomeUITests

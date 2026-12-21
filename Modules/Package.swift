@@ -51,6 +51,7 @@ let package = Package(
             resources: [.process("Resources")],
             swiftSettings: uiSwiftSettings
         ),
+        .testTarget(name: "DesignSystemTests", dependencies: ["DesignSystem"], swiftSettings: uiSwiftSettings),
 
         // MARK: Component modules
 
